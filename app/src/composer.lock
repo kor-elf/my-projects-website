@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "07ecc7069160d80fe08b7fb6758dab94",
+    "content-hash": "9e88c9e1f78fbf9527a1fc1d837b132d",
     "packages": [
         {
             "name": "brick/math",
@@ -1044,6 +1044,56 @@
                 }
             ],
             "time": "2023-12-03T19:50:20+00:00"
+        },
+        {
+            "name": "kor-elf/captcha-rule-for-laravel",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://git.kor-elf.net/kor-elf/captcha-rule-for-laravel",
+                "reference": "b2c9242d51059bcd4275da6544134d8f28f08750"
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.0.1",
+                "illuminate/support": "^10.0|^11.0",
+                "php": "^8.2"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "korElf\\CaptchaRuleForLaravel\\CaptchaProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/helpers.php"
+                ],
+                "psr-4": {
+                    "korElf\\CaptchaRuleForLaravel\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Leonid Nikitin",
+                    "email": "i@kor-elf.net",
+                    "homepage": "https://git.kor-elf.net/kor-elf",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Validation Rule Captcha for Laravel",
+            "homepage": "https://git.kor-elf.net/kor-elf/captcha-rule-for-laravel",
+            "keywords": [
+                "captcha",
+                "laravel",
+                "validation"
+            ],
+            "time": "2024-04-02T17:36:12+00:00"
         },
         {
             "name": "laravel/framework",

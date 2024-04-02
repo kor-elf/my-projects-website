@@ -16,6 +16,7 @@ final class AuthorizationRequest extends FormRequest implements FormRequestDto
         return [
             'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'min:3'],
+            'captcha-verified' => ['captcha'],
             'remember' => ['nullable', 'boolean'],
         ];
     }

@@ -149,6 +149,7 @@ return [
     'url'                  => 'The :attribute must be a valid URL.',
     'uuid'                 => 'The :attribute must be a valid UUID.',
     'no_type'              => 'The :attribute can only use: :type.',
+    'captcha'              => 'Failed to pass human verification.',
     'attributes'           => [
         'address'                  => 'address',
         'affiliate_url'            => 'affiliate URL',
