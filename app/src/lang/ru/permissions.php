@@ -1,0 +1,13 @@
+<?php declare(strict_types=1);
+
+return [
+    'Role' => 'Группа пользователей',
+    'User' => 'Пользователи',
+    'CaptchaToken' => 'Токены для создания капчи',
+    'Allowed to watch' => 'Разрешено смотреть',
+    'Allowed to create' => 'Разрешено создать',
+    'Allowed to edit' => 'Разрешено редактировать',
+    'Allowed to delete' => 'Разрешено удалять',
+    'Administrative panel allowed' => 'Административная панель разрешена',
+    'AdminPanel' => 'Административная панель разрешена',
+];

@@ -1,0 +1,6 @@
+**/*.env
+**/*.env.example
+app/bootstrap/cache/*
+app/storage/**
+app/vendor/**
+app/node_modules/**
