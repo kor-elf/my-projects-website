@@ -8,3 +8,9 @@
         font-size: $alert-icon-font-size;
     }
 }
+.alert__close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    font-size: 0.7rem;
+}

@@ -38,18 +38,20 @@ final readonly class RoleRepository
 
     public function getRolesForSelect(array $withExcepts = []): array
     {
-        return Role::query()
+        $roles = Role::query()
+            ->with(['morph'])
             ->when($withExcepts, function (Builder $query, array $withExcepts) {
                 $query->withTrashed()->whereNull('deleted_at')->orWhereIn('id', $withExcepts);
-            })
-            ->pluck('name', 'id')
-            ->toArray();
+            })->get();
+        return $roles->pluck('name_with_morph', 'id')->toArray();
     }
 
     public function isExistsCode(string $code, ?int $exceptId = null): bool
     {
         return Role::query()
             ->where('code', $code)
+            ->whereNull('morphable_type')
+            ->whereNull('morphable_id')
             ->when($exceptId, function (Builder $query, int $exceptId) {
                 $query->where('id', '!=', $exceptId);
             })

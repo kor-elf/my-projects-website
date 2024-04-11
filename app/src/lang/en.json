@@ -238,5 +238,15 @@
     "The group has been deleted": "The group has been deleted",
     "The user was successfully created": "The user was successfully created",
     "The user was successfully updated": "The user was successfully updated",
-    "The user has been deleted": "The user has been deleted"
+    "The user has been deleted": "The user has been deleted",
+    "example:": "example:",
+    "or": "or",
+    "The project was successfully created": "The project was successfully created",
+    "The project was successfully updated": "The project was successfully updated",
+    "The project has been deleted": "The project has been deleted",
+    "Languages": "Languages",
+    "Add language": "Add language",
+    "There was an error adding a language": "There was an error adding a language",
+    "Select images": "Select images",
+    "loading": "loading"
 }

@@ -3,22 +3,19 @@
 namespace App\Dto\Service\Admin\Role;
 
 use App\Dto\Builder\Role;
-use App\Dto\Service\Dto;
+use App\Dto\Service\Pages;
 
-final readonly class Index extends Dto
+final readonly class Index extends Pages
 {
     public function __construct(
         private Role $roleBuilderDto,
-        private int $page
-    ) { }
+        int $page
+    ) {
+        parent::__construct($page);
+    }
 
     public function getRoleBuilderDto(): Role
     {
         return $this->roleBuilderDto;
-    }
-
-    public function getPage(): int
-    {
-        return $this->page;
     }
 }

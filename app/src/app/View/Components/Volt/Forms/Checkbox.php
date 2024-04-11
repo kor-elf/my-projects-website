@@ -30,12 +30,12 @@ final class Checkbox extends Form
         return (string) old($this->getRequestName(), $this->checkboxValue);
     }
 
-    public function getUserValue(): string
+    private function getUserValue(): string
     {
         return (string) $this->userValue;
     }
 
-    public function getNotCheckedValue(): ?string
+    private function getNotCheckedValue(): ?string
     {
         return $this->notCheckedValue;
     }

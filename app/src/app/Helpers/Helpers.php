@@ -5,6 +5,7 @@ namespace App\Helpers;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 final readonly class Helpers
 {
@@ -21,5 +22,19 @@ final readonly class Helpers
 
     public static function getUserTimeZone() {
         return auth()->user()?->timezone ?? config('app.user_timezone');
+    }
+
+    /**
+     * $name = 'field[key]' return 'field.key'
+     */
+    public static function formatAttributeNameToRequestName(string $name): string
+    {
+        return Str::of($name)
+            ->replace(
+                ['.', '[', ']'],
+                ['_', '.', ''],
+            )
+            ->rtrim('.')
+            ->value();
     }
 }

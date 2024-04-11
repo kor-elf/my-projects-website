@@ -3,3 +3,4 @@ import.meta.glob([
 ]);
 import './bootstrap';
 import './volt.js';
+import './image.js';

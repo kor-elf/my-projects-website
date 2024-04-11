@@ -22,7 +22,7 @@ final class RolesController extends Controller
         $querySettingsDto = new QuerySettingsDto(
             limit: 20,
             page: $data->getPage(),
-            queryWith: []
+            queryWith: ['morph']
         );
 
         $result = $this->roleService->index($data->getRoleBuilderDto(), $querySettingsDto, $user);

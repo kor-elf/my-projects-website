@@ -11,7 +11,8 @@ final class Input extends Form
         private readonly string $title,
         private readonly string $name,
         private readonly string $type = 'text',
-        private readonly ?string $value = ''
+        private readonly ?string $value = '',
+        private readonly ?string $example = null,
     ) { }
 
     protected function getName(): string
@@ -34,6 +35,11 @@ final class Input extends Form
         return (string) old($this->getRequestName(), $this->value);
     }
 
+    private function getExample(): ?string
+    {
+        return $this->example;
+    }
+
     /**
      * @inheritDoc
      */
@@ -44,7 +50,8 @@ final class Input extends Form
             'name' => $this->getName(),
             'requestName' => $this->getRequestName(),
             'type' => $this->getType(),
-            'value' => $this->getValue()
+            'value' => $this->getValue(),
+            'example' => $this->getExample(),
         ]);
     }
 }

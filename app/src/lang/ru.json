@@ -238,5 +238,15 @@
     "The group has been deleted": "Группа была удалена",
     "The user was successfully created": "Пользователь был успешно создан",
     "The user was successfully updated": "Пользователь был успешно обновлен",
-    "The user has been deleted": "Пользователь был удален"
+    "The user has been deleted": "Пользователь был удален",
+    "example:": "пример:",
+    "or": "или",
+    "The project was successfully created": "Проект был успешно создан",
+    "The project was successfully updated": "Проект был успешно обновлен",
+    "The project has been deleted": "Проект был удален",
+    "Languages": "Языки",
+    "Add language": "Добавить язык",
+    "There was an error adding a language": "Произошла ошибка при добавлении языка",
+    "Select images": "Выберите изображения",
+    "loading": "загрузка"
 }

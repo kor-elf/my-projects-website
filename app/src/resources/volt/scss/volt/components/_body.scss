@@ -29,3 +29,13 @@ label {
     font-weight: $font-weight-bold;
     margin-bottom:.5rem;
 }
+.label__example {
+    color: #6b7280;
+    font-size: 85%;
+    display: inline-block;
+    font-style: italic;
+
+    strong {
+        font-weight: 600;
+    }
+}

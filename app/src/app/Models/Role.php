@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\hasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 final class Role extends Model
@@ -21,7 +22,7 @@ final class Role extends Model
      */
     protected $fillable = [
         'name',
-        'code'
+        'code',
     ];
 
     public function scopeLatest(Builder $query): Builder
@@ -32,6 +33,25 @@ final class Role extends Model
     public function scopeAlphavit(Builder $query): Builder
     {
         return $query->orderBy('name', 'asc');
+    }
+
+    protected function nameWithMorph(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $name = $this->name;
+                if ($this->morph_type) {
+                    $name .= ' (' . __('admin-sections.Projects') . ': ' . $this->morph?->name . ')';
+                }
+
+                return $name;
+            },
+        )->shouldCache();
+    }
+
+    public function morph(): MorphTo
+    {
+        return $this->morphTo('morph');
     }
 
     public function permissions(): hasMany
@@ -49,7 +69,7 @@ final class Role extends Model
     protected function isAdmin(): Attribute
     {
         return Attribute::make(
-            get: fn () => ( $this->code === SystemRoleEnum::Admin->value ),
+            get: fn () => ( \is_null($this->morphable_type) && \is_null($this->morphable_id) && $this->code === SystemRoleEnum::Admin->value ),
         )->shouldCache();
     }
 }

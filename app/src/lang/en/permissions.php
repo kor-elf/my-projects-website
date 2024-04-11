@@ -9,4 +9,5 @@ return [
     'Allowed to delete' => 'Allowed to delete',
     'Administrative panel allowed' => 'Administrative panel allowed',
     'AdminPanel' => 'Administrative panel allowed',
+    'Project' => 'Projects',
 ];

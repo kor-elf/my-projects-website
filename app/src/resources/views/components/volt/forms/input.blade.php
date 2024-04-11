@@ -1,7 +1,11 @@
 <div class="mb-4">
-    <label for="form-input-{{ $requestName }}">{{ $title }}</label>
+    <label for="form-input-{{ $requestName }}">{{ $title }}
+        @if(!empty($example))
+            <span class="label__example">({{ __('example:') }} {!! $example !!})</span>
+        @endif
+    </label>
     <input id="form-input-{{ $requestName }}" class="form-control @error($requestName) is-invalid @enderror" name="{{ $name }}" type="{{ $type }}" @if($type !== 'password') value="{{ $value }}" @endif {{ $attributes }}>
-    @error($name)
+    @error($requestName)
         <span class="invalid-feedback">{{ $message }}</span>
     @enderror
 </div>

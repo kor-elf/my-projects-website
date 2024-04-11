@@ -10,4 +10,5 @@ return [
     'Allowed to delete' => 'Разрешено удалять',
     'Administrative panel allowed' => 'Административная панель разрешена',
     'AdminPanel' => 'Административная панель разрешена',
+    'Project' => 'Проекты',
 ];

@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class User extends Authenticatable
+final class User extends Authenticatable
 {
     use HasFactory, Notifiable, SoftDeletes;
 
@@ -59,11 +59,6 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class);
     }
 
-    public function hasRole(string $role): bool
-    {
-        return $this->roles->where('code', $role)->isNotEmpty();
-    }
-
     public function hasPermission(string $permission): bool
     {
         return $this->permissions->search($permission) !== false;
@@ -72,7 +67,11 @@ class User extends Authenticatable
     protected function isAdmin(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->hasRole(SystemRole::Admin->value),
+            get: fn () => $this->roles
+                ->where('code', SystemRole::Admin->value)
+                ->whereNull('morphable_type')
+                ->whereNull('morphable_id')
+                ->isNotEmpty(),
         )->shouldCache();
     }
 

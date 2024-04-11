@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
@@ -11,6 +12,8 @@ abstract class PrivateLayout extends Component
 
     public function render(): View
     {
+        Paginator::useBootstrapFive();
+
         return view('layout.private', [
             'navigation' => $this->getNavigation(),
         ]);

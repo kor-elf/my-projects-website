@@ -7,6 +7,7 @@ enum Permission: string
     case AdminPanel = 'allow-admin-panel';
     case Role = 'role';
     case User = 'user';
+    case Project = 'project';
 
     public function getPermissions(): array
     {

@@ -3,6 +3,7 @@
 namespace App\Services\User;
 
 use App\Dto\User\ManyRoleDto;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
@@ -48,6 +49,16 @@ final readonly class UserCommandHandler
     public function handleSyncRoles(User $user, ManyRoleDto $roles): void
     {
         $user->roles()->sync($roles->toArray());
+    }
+
+    public function attachRole(User $user, Role $role): void
+    {
+        $user->roles()->attach($role);
+    }
+
+    public function detachRole(User $user, Role $role): void
+    {
+        $user->roles()->detach($user);
     }
 
     private function hashPassword(int|string $password): string

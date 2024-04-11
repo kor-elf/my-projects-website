@@ -6,7 +6,7 @@
             <option value="{{ $elementKey }}" @selected((string) $elementKey === (string) $value)>{{ $elementValue }}</option>
         @endforeach
     </select>
-    @error($name)
+    @error($requestName)
         <span class="invalid-feedback">{{ $message }}</span>
     @enderror
 </div>

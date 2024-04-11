@@ -3,22 +3,19 @@
 namespace App\Dto\Service\Admin\User;
 
 use App\Dto\Builder\User;
-use App\Dto\Service\Dto;
+use App\Dto\Service\Pages;
 
-final readonly class Index extends Dto
+final readonly class Index extends Pages
 {
     public function __construct(
         private User $userBuilderDto,
-        private int $page
-    ) { }
+        int $page
+    ) {
+        parent::__construct($page);
+    }
 
     public function getUserBuilderDto(): User
     {
         return $this->userBuilderDto;
-    }
-
-    public function getPage(): int
-    {
-        return $this->page;
     }
 }

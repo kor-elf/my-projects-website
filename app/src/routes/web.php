@@ -17,6 +17,10 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\UserLocale::class])-
         Route::put('users/{id}/password', [\App\Http\Controllers\Admin\UsersController::class, 'updatePassword'])->name('users.update-password')->where(['id' => '[0-9]+']);
 
         Route::resource('roles', \App\Http\Controllers\Admin\RolesController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])->where(['role' => '[0-9]+']);
+
+        Route::resource('projects', \App\Http\Controllers\Admin\ProjectsController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])->where(['project' => '[0-9]+']);
+
+        Route::post('languages/new-language', [\App\Http\Controllers\Admin\LanguagesController::class, 'newLanguage'])->name('new-language');
     });
 
     Route::prefix('profile')->as('profile.')->group(function () {
@@ -25,6 +29,10 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\UserLocale::class])-
         Route::put('password', [\App\Http\Controllers\Private\ProfileController::class, 'updatePassword'])->name('update-password');
         Route::get('settings', [\App\Http\Controllers\Private\ProfileController::class, 'settings'])->name('settings');
         Route::put('settings', [\App\Http\Controllers\Private\ProfileController::class, 'updateSettings'])->name('update-settings');
+    });
+
+    Route::prefix('storage')->as('storage.')->group(function () {
+        Route::post('image/upload-resize', [\App\Http\Controllers\Storage\ImagesController::class, 'uploadAndResize'])->name('image_upload_and_resize');
     });
 });
 

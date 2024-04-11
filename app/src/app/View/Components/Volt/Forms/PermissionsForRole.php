@@ -22,26 +22,17 @@ final class PermissionsForRole extends Form
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     private function getTitle(): string
     {
         return Str::ucfirst($this->title);
     }
 
-    /**
-     * @return array
-     */
     private function getValue(): Collection
     {
         $value = old($this->getRequestName(), $this->value);
         return collect($value);
     }
 
-    /**
-     * @return Role
-     */
     private function getRole(): Role
     {
         return $this->role;

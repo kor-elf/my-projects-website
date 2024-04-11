@@ -2,9 +2,15 @@
 
 namespace App\Providers;
 
+use App\Enums\Morph;
 use App\Services\Search\CreateSearchInstanceCommand;
 use App\Services\Search\Search;
+use App\Services\Storage\Image\ResizeCommandHandler;
+use App\Services\Storage\ImageService;
+use App\Services\Storage\StorageCommandHandler;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -22,6 +28,19 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(CreateSearchInstanceCommand::class, function () {
             return new CreateSearchInstanceCommand(Search::class);
         });
+
+        $this->app->bind(StorageCommandHandler::class, function () {
+            return new StorageCommandHandler(disc: (string) config('storage.disk'));
+        });
+
+        $this->app->bind(ImageService::class, function (Application $app) {
+            return new ImageService(
+                storageCommandHandler: $app->make(StorageCommandHandler::class),
+                resizeCommandHandler:  $app->make(ResizeCommandHandler::class),
+                maxImageWidth:  (int) config('storage.max_image_width', 4000),
+                maxImageHeight: (int) config('storage.max_image_height', 4000),
+            );
+        });
     }
 
     /**
@@ -33,19 +52,9 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        Password::defaults(function () {
-            $rule = Password::min(8);
+        $this->passwordDefaults();
 
-            if ($this->app->isProduction()) {
-                $rule->letters()
-                    ->mixedCase()
-                    ->numbers()
-                    ->symbols()
-                    ->uncompromised();
-            }
-
-            return $rule;
-        });
+        Relation::enforceMorphMap(Morph::map());
 
         $this->configureRateLimiting();
         Gate::define('AdminPanel', [\App\Policies\AdminPanel::class, 'view']);
@@ -61,6 +70,23 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perHour(config('rate_limiting.login_max_request', 50))->by($request->getClientIp()),
                 Limit::perHour(config('rate_limiting.login_max_email_request', 10))->by($request->getClientIp() . '-' . $request->input('email')),
             ];
+        });
+    }
+
+    private function passwordDefaults(): void
+    {
+        Password::defaults(function () {
+            $rule = Password::min(8);
+
+            if ($this->app->isProduction()) {
+                $rule->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols()
+                    ->uncompromised();
+            }
+
+            return $rule;
         });
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\View\Components\Volt\Forms;
 
-use Illuminate\Support\Str;
+use App\Helpers\Helpers;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
@@ -19,13 +19,7 @@ abstract class Form extends Component
             return $this->requestName;
         }
 
-        $this->requestName = Str::of($this->getName())
-            ->replace(
-                ['.', '[', ']'],
-                ['_', '.', ''],
-            )
-            ->rtrim('.')
-            ->value();
+        $this->requestName = Helpers::formatAttributeNameToRequestName($this->getName());
 
         return $this->requestName;
     }

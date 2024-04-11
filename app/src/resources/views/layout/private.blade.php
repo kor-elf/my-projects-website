@@ -9,6 +9,7 @@
     <meta name="description" content="@yield('meta_description', '')" />
 
     @vite('resources/volt/scss/app.scss')
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
