@@ -51,7 +51,7 @@ RUN apk --no-cache add pcre2 libbz2 libpng libwebp libjpeg-turbo icu-libs freety
 FROM BUILD as APP_BUILD_FOR_PRODUCTION
 WORKDIR /home/app
 
-COPY src /home/app
+COPY application /home/app
 
 RUN apk --no-cache add git nodejs npm \
     && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
