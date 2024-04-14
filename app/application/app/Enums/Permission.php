@@ -8,12 +8,18 @@ enum Permission: string
     case Role = 'role';
     case User = 'user';
     case Project = 'project';
+    case ProjectContent = 'project-content';
 
     public function getPermissions(): array
     {
         $permissions = match ($this) {
             self::AdminPanel => [
                 'view'   => __('permissions.Administrative panel allowed'),
+            ],
+            self::ProjectContent => [
+                'view'   => __('permissions.Allowed to watch'),
+                'create' => __('permissions.Allowed to create'),
+                'update' => __('permissions.Allowed to edit'),
             ],
             default => $this->getBasePermissions()
         };

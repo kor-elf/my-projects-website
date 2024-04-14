@@ -5,4 +5,9 @@ return [
     'Users' => 'Пользователи',
     'AdminPanel' => 'Админка',
     'Projects' => 'Проекты',
+    'Project' => 'Проект',
+    'Sections' => 'Разделы',
+    'About project' => 'О проекте',
+    'Languages' => 'Языки',
+    'Last update' => 'Последнее обновление',
 ];

@@ -34,6 +34,17 @@ final class ProjectsController extends Controller
         return view('admin/projects/index', $result->getData());
     }
 
+    public function show(int $id, Request $request): View
+    {
+        $user = $request->user();
+        $result = $this->projectService->show($id, $user);
+        if ($result->isError()) {
+            $this->errors($result);
+        }
+
+        return view('admin/projects/show', $result->getData());
+    }
+
     public function create(Request $request): View
     {
         $user = $request->user();

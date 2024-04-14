@@ -10,4 +10,5 @@ return [
     'Administrative panel allowed' => 'Administrative panel allowed',
     'AdminPanel' => 'Administrative panel allowed',
     'Project' => 'Projects',
+    'ProjectContent' => 'About the project',
 ];

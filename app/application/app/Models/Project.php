@@ -47,4 +47,9 @@ final class Project extends Model implements StorageContract
     {
         return $this->hasMany(ProjectLanguage::class);
     }
+
+    public function contents(): HasMany
+    {
+        return $this->hasMany(ProjectContent::class);
+    }
 }
