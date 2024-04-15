@@ -249,5 +249,9 @@
     "There was an error adding a language": "There was an error adding a language",
     "Select images": "Select images",
     "loading": "loading",
-    "Project information has been successfully updated": "Project information has been successfully updated"
+    "Project information has been successfully updated": "Project information has been successfully updated",
+    "in all languages": "in all languages",
+    "The link was successfully created": "The link was successfully created",
+    "The link was successfully updated": "The link was successfully updated",
+    "The link has been deleted": "The link has been deleted",
 }

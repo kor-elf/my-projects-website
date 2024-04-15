@@ -3,13 +3,16 @@
 return [
     'Role' => 'Группа пользователей',
     'User' => 'Пользователи',
-    'CaptchaToken' => 'Токены для создания капчи',
-    'Allowed to watch' => 'Разрешено смотреть',
+
+    'Allowed to watch'  => 'Разрешено смотреть',
     'Allowed to create' => 'Разрешено создать',
-    'Allowed to edit' => 'Разрешено редактировать',
+    'Allowed to edit'   => 'Разрешено редактировать',
     'Allowed to delete' => 'Разрешено удалять',
+
     'Administrative panel allowed' => 'Административная панель разрешена',
-    'AdminPanel' => 'Административная панель разрешена',
-    'Project' => 'Проекты',
+    'AdminPanel'                   => 'Административная панель разрешена',
+
+    'Project'        => 'Проекты',
     'ProjectContent' => 'О проекте',
+    'ProjectLink'    => 'Ссылки от проекта',
 ];

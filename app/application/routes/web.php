@@ -25,6 +25,8 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\UserLocale::class])-
             Route::get('about/{language}', [\App\Http\Controllers\Admin\Projects\AboutController::class, 'edit'])->name('about.edit')->where(['language' => '[0-9]+']);
             Route::put('about/{language}', [\App\Http\Controllers\Admin\Projects\AboutController::class, 'update'])->name('about.update')->where(['language' => '[0-9]+']);
 
+            Route::resource('links', \App\Http\Controllers\Admin\Projects\LinksController::class)->except(['show'])->where(['link' => '[0-9]+']);
+
         })->where(['project' => '[0-9]+']);
 
         Route::post('languages/new-language', [\App\Http\Controllers\Admin\LanguagesController::class, 'newLanguage'])->name('new-language');
@@ -42,4 +44,3 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\UserLocale::class])-
         Route::post('image/upload-resize', [\App\Http\Controllers\Storage\ImagesController::class, 'uploadAndResize'])->name('image_upload_and_resize');
     });
 });
-

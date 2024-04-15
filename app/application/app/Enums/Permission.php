@@ -9,6 +9,7 @@ enum Permission: string
     case User = 'user';
     case Project = 'project';
     case ProjectContent = 'project-content';
+    case ProjectLink = 'project-link';
 
     public function getPermissions(): array
     {

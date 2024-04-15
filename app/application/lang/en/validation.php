@@ -292,5 +292,7 @@ return [
         'logo'                     => 'logo',
         'logo.file'                => 'logo file',
         'logo.delete'              => 'remove logo',
+        'link'                     => 'link',
+        'language_id'              => 'language',
     ],
 ];

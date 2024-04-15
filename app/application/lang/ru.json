@@ -249,5 +249,9 @@
     "There was an error adding a language": "Произошла ошибка при добавлении языка",
     "Select images": "Выберите изображения",
     "loading": "загрузка",
-    "Project information has been successfully updated": "Информация о проекте успешно обновлена"
+    "Project information has been successfully updated": "Информация о проекте успешно обновлена",
+    "in all languages": "на всех языках",
+    "The link was successfully created": "Ссылка успешно создана",
+    "The link was successfully updated": "Ссылка успешно обновлена",
+    "The link has been deleted": "Ссылка удалена"
 }

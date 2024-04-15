@@ -10,4 +10,5 @@ return [
     'About project' => 'О проекте',
     'Languages' => 'Языки',
     'Last update' => 'Последнее обновление',
+    'Links project' => 'Ссылки от проекта',
 ];
