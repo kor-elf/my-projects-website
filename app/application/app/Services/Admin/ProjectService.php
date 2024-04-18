@@ -5,6 +5,7 @@ namespace App\Services\Admin;
 use App\Dto\Builder\Project as ProjectBuilderDto;
 use App\Dto\QuerySettingsDto;
 use App\Dto\Service\Admin\Project\StoreUpdate;
+use App\Enums\CacheTag;
 use App\Enums\Morph;
 use App\Models\Project;
 use App\Models\ProjectLanguage;
@@ -14,6 +15,7 @@ use App\ServiceResults\ServiceResultArray;
 use App\ServiceResults\ServiceResultError;
 use App\ServiceResults\ServiceResultSuccess;
 use App\ServiceResults\StoreUpdateResult;
+use App\Services\ClearCacheCommandHandler;
 use App\Services\Project\ProjectCommandHandler;
 use App\Services\ProjectLanguage\ModelSyncCommand;
 use App\Services\Role\CreateAdminRoleForProjectCommand;
@@ -29,6 +31,7 @@ final class ProjectService extends Service
         private readonly CreateAdminRoleForProjectCommand $createAdminRoleForProjectCommand,
         private readonly ModelSyncCommand $languageModelSyncCommand,
         private readonly StorageService $storageService,
+        private readonly ClearCacheCommandHandler $clearCacheCommandHandler,
     ) { }
 
     public function index(ProjectBuilderDto $projectBuilderDto, QuerySettingsDto $querySettingsDto, User $user): ServiceResultError | ServiceResultArray
@@ -130,6 +133,7 @@ final class ProjectService extends Service
 
                 return $project;
             });
+            $this->clearCacheCommandHandler->byTag(CacheTag::Project);
         } catch (\Throwable $e) {
             report($e);
             return $this->errService(__('Server Error'));
@@ -172,6 +176,7 @@ final class ProjectService extends Service
 
                 return $project;
             });
+            $this->clearCacheCommandHandler->byTag(CacheTag::Project);
         } catch (\Throwable $e) {
             report($e);
             return $this->errService(__('Server Error'));
@@ -196,6 +201,7 @@ final class ProjectService extends Service
             DB::transaction(function () use ($project) {
                 $this->projectCommandHandler->handleDestroy($project);
             });
+            $this->clearCacheCommandHandler->byTag(CacheTag::Project);
         } catch (\Throwable $e) {
             report($e);
             return $this->errService(__('Server Error'));

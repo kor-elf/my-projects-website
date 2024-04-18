@@ -26,6 +26,11 @@ final readonly class ProjectRepository
         return $this->createSearchInstanceCommand->execute($query);
     }
 
+    public function getProjectByHttpHost(string $httpHost): ?Project
+    {
+        return Project::query()->where('http_host', $httpHost)->first();
+    }
+
     public function getProjectById(int $id): ?Project
     {
         return Project::query()->where('id', $id)->first();

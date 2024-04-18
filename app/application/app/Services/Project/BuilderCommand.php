@@ -10,6 +10,10 @@ final readonly class BuilderCommand
 {
     public function execute(Relation | Builder $query, ProjectBuilderDto $projectBuilderDto): Relation | Builder
     {
+        if ($projectBuilderDto->isPublic() !== null) {
+            $query->where('is_public', $projectBuilderDto->isPublic());
+        }
+
         return $query;
     }
 }

@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class AdminPanel
+final class AdminPanel
 {
     /**
      * Handle an incoming request.

@@ -8,6 +8,11 @@ export default defineConfig({
             input: [
                 'resources/volt/scss/app.scss',
                 'resources/volt/js/app.js',
+
+                'resources/home/scss/app.scss',
+
+                'resources/site/scss/app.scss',
+                'resources/site/js/app.js',
             ],
             refresh: true,
         }),

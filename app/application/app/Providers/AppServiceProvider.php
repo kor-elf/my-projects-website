@@ -12,6 +12,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -55,6 +56,9 @@ class AppServiceProvider extends ServiceProvider
         $this->passwordDefaults();
 
         Relation::enforceMorphMap(Morph::map());
+
+        Route::pattern('language', '[a-z_]+');
+        Route::pattern('project', '[a-z0-9_-]+');
 
         $this->configureRateLimiting();
         Gate::define('AdminPanel', [\App\Policies\AdminPanel::class, 'view']);

@@ -253,5 +253,7 @@
     "in all languages": "на всех языках",
     "The link was successfully created": "Ссылка успешно создана",
     "The link was successfully updated": "Ссылка успешно обновлена",
-    "The link has been deleted": "Ссылка удалена"
+    "The link has been deleted": "Ссылка удалена",
+    "Language not found": "Язык не найден",
+    "Project not found": "Проект не найден"
 }

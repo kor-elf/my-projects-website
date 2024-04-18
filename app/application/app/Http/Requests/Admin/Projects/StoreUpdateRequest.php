@@ -18,10 +18,12 @@ class StoreUpdateRequest extends FormRequest implements FormRequestDto
      */
     public function rules(): array
     {
+        $projectId = $this->project ?? null;
+
         return [
             'name' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'min:3', 'max:255', 'regex:/^[a-z0-9_-]+$/i'],
-            'http_host' => ['nullable', 'string', 'max:255', new HttpHost()],
+            'code' => ['required', 'string', 'min:3', 'max:255', 'regex:/^[a-z0-9_-]+$/'],
+            'http_host' => ['nullable', 'string', 'max:255', new HttpHost(), 'unique:projects,http_host,' . $projectId],
             'is_public' => ['required', 'boolean'],
 
             'logo.file' => ['nullable', 'numeric', 'min:1'],
@@ -29,7 +31,7 @@ class StoreUpdateRequest extends FormRequest implements FormRequestDto
 
             'languages.items.*.id' => ['nullable', 'numeric'],
             'languages.items.*.title' => ['required', 'string', 'max:255'],
-            'languages.items.*.code' => ['required', 'string', 'min:2', 'max:30', 'regex:/^[a-zA-Z_]+$/i'],
+            'languages.items.*.code' => ['required', 'string', 'min:2', 'max:30', 'regex:/^[a-z_]+$/'],
             'languages.items.*.sort' => ['required', 'numeric', 'min:-1000', 'max:1000'],
             'languages.default' => ['required', 'numeric', function (string $attribute, mixed $value, \Closure $fail) {
                 $languages = $this->input('languages.items', []);
