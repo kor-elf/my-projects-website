@@ -24,8 +24,10 @@ enum ProjectSection
             $prefixLanguage = '-language';
         }
 
-        return match ($this) {
-            self::Home => \route($prefixProject . 'home' . $prefixLanguage, $parameters),
+        $route = match ($this) {
+            self::Home => \route($prefixProject . 'home' . $prefixLanguage, $parameters, false),
         };
+
+        return $project->http_host . $route;
     }
 }
