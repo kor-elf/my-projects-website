@@ -3,15 +3,18 @@
 namespace App\Dto\Service\Admin\Project;
 
 use App\Dto\Service\Dto;
+use App\Enums\Lang;
 
 final readonly class Language extends Dto
 {
     public function __construct(
-        private string $title,
-        private string $code,
-        private int    $sort,
-        private bool   $isDefault,
-        private ?int   $id,
+        private string  $title,
+        private string  $code,
+        private int     $sort,
+        private bool    $isDefault,
+        private ?string $isoCode = null,
+        private ?Lang   $systemLang = null,
+        private ?int    $id = null,
     ) { }
 
     public function getTitle(): string
@@ -37,5 +40,15 @@ final readonly class Language extends Dto
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getIsoCode(): ?string
+    {
+        return $this->isoCode;
+    }
+
+    public function getSystemLang(): ?Lang
+    {
+        return $this->systemLang;
     }
 }

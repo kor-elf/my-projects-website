@@ -3,17 +3,12 @@
 namespace App\Http\Middleware;
 
 use App\Enums\CacheTag;
-use App\Repositories\ProjectRepository;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class ProjectDomain
+final class ProjectDomainAndLanguage extends ProjectLanguage
 {
-    public function __construct(
-        private readonly ProjectRepository $projectRepository,
-    ) { }
-
     public function handle(Request $request, Closure $next): Response
     {
         $httpHost = $request->getSchemeAndHttpHost();
@@ -25,7 +20,19 @@ final class ProjectDomain
         if ($project === false) {
             $project = null;
         }
-        $request->merge(['project' => $project]);
+
+        $websiteTranslations = null;
+        if ($project !== null) {
+            $languageCode = $request->route()?->parameter('language');
+            $websiteTranslations = $this->getWebsiteTranslations($project, $languageCode);
+            if (\is_null($websiteTranslations)) {
+                abort(Response::HTTP_NOT_FOUND);
+            }
+        }
+
+        unset($request->route()->parameters['language']);
+        $request->attributes->set('project', $project);
+        $request->attributes->set('websiteTranslations', $websiteTranslations);
 
         return $next($request);
     }

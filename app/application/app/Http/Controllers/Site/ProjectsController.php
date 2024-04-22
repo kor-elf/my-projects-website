@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Site;
 
-use App\Enums\Site\ProjectSection;
 use App\Services\Site\ProjectService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,15 +12,13 @@ final class ProjectsController extends Controller
         private readonly ProjectService $projectService,
     ) { }
 
-    public function index(Request $request, ?string $language = null): View
+    public function index(Request $request): View
     {
-        $user = $request->user();
+        $user    = $request->user();
+        $project = $request->get('project');
+        $websiteTranslations = $request->get('websiteTranslations');
 
-        if (\is_null($request->project)) {
-            if (!\is_null($language)) {
-                abort(404);
-            }
-
+        if (\is_null($project)) {
             $with = ['storage'];
             $result = $this->projectService->getProjects($user, $with);
             if ($result->isError()) {
@@ -31,7 +28,7 @@ final class ProjectsController extends Controller
             return \view('site.projects.index', $result->getData());
         }
 
-        $result = $this->projectService->getAboutByProject($request->project, $language, $request->user());
+        $result = $this->projectService->getAboutByProject($project, $websiteTranslations, $request->user());
         if ($result->isError()) {
             $this->errors($result);
         }

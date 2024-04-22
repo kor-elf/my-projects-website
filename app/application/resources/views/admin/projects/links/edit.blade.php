@@ -1,7 +1,7 @@
 @section('meta_title', __('admin-sections.Links project'))
 @section('h1', __('admin-sections.Project') . ': ' . $project->name)
 <x-admin.layout>
-    @include('admin.projects._top')
+    @include('admin.projects.links._top')
     <div class="row">
         <div class="col-12 mb-4">
             <div class="card border-0 shadow components-section">

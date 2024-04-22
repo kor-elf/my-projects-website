@@ -10,6 +10,7 @@ enum Permission: string
     case Project = 'project';
     case ProjectContent = 'project-content';
     case ProjectLink = 'project-link';
+    case ProjectTranslation = 'project-translation';
 
     public function getPermissions(): array
     {
@@ -20,6 +21,10 @@ enum Permission: string
             self::ProjectContent => [
                 'view'   => __('permissions.Allowed to watch'),
                 'create' => __('permissions.Allowed to create'),
+                'update' => __('permissions.Allowed to edit'),
+            ],
+            self::ProjectTranslation => [
+                'view'   => __('permissions.Allowed to watch'),
                 'update' => __('permissions.Allowed to edit'),
             ],
             default => $this->getBasePermissions()

@@ -255,5 +255,6 @@
     "The link was successfully updated": "The link was successfully updated",
     "The link has been deleted": "The link has been deleted",
     "Language not found": "Language not found",
-    "Project not found": "Project not found"
+    "Project not found": "Project not found",
+    "Translations successfully updated": "Translations successfully updated"
 }

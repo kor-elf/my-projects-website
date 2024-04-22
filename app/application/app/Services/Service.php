@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Project;
-use App\Models\ProjectLanguage;
 use App\ServiceResults\ServiceResultArray;
 use App\ServiceResults\ServiceResultError;
 use App\ServiceResults\ServiceResultSuccess;
@@ -11,7 +10,6 @@ use App\ServiceResults\Site\PagePossibleWithoutTranslation;
 use App\ServiceResults\StoreUpdateResult;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Cache;
 
 abstract class Service
 {
@@ -60,9 +58,9 @@ abstract class Service
         return new ServiceResultArray(data: $data);
     }
 
-    final protected function resultSitePage(Project $project, ProjectLanguage $language, array $data, bool $isTranslation): PagePossibleWithoutTranslation
+    final protected function resultSitePage(Project $project, WebsiteTranslations $websiteTranslations, array $data, bool $isTranslation): PagePossibleWithoutTranslation
     {
-        return new PagePossibleWithoutTranslation($project, $language, $data, $isTranslation);
+        return new PagePossibleWithoutTranslation($project, $websiteTranslations, $data, $isTranslation);
     }
 
     final protected function error(int $code, string $message, array $errors = []): ServiceResultError

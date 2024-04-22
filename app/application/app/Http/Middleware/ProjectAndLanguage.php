@@ -3,23 +3,17 @@
 namespace App\Http\Middleware;
 
 use App\Enums\CacheTag;
-use App\Repositories\ProjectRepository;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Closure;
 
-class Project
+class ProjectAndLanguage extends ProjectLanguage
 {
-    public function __construct(
-        private readonly ProjectRepository $projectRepository,
-    ) { }
-
     public function handle(Request $request, Closure $next): Response
     {
         $projectCode = $request->route()?->parameter('project');
         if ($projectCode === null) {
-            abort(404);
+            abort(Response::HTTP_NOT_FOUND);
         }
 
         $seconds = 3600;
@@ -27,23 +21,27 @@ class Project
             return $this->projectRepository->getProjectByCode($projectCode) ?? false;
         });
         if ($project === false) {
-            abort(404);
+            abort(Response::HTTP_NOT_FOUND);
+        }
+
+        if (
+            $project->http_host !== null
+            && $project->http_host !== $request->getSchemeAndHttpHost()
+        ) {
+            return redirect($project->http_host, 302);
+        }
+
+        $languageCode = $request->route()?->parameter('language');
+        $websiteTranslations = $this->getWebsiteTranslations($project, $languageCode);
+        if (\is_null($websiteTranslations)) {
+            abort(Response::HTTP_NOT_FOUND);
         }
 
         unset($request->route()->parameters['project']);
+        unset($request->route()->parameters['language']);
 
-        $routeName = $request->route()->getName();
-        if (
-            $routeName !== null
-            && $project->http_host !== null
-            && $project->http_host !== $request->getSchemeAndHttpHost()
-        ) {
-            $routeName = Str::of($routeName)->replaceStart('project.', '')->toString();
-            $route = \route($routeName, $request->route()->parameters(), false);
-            return redirect($project->http_host . $route, 302);
-        }
-
-        $request->merge(['project' => $project]);
+        $request->attributes->set('project', $project);
+        $request->attributes->set('websiteTranslations', $websiteTranslations);
 
         return $next($request);
     }

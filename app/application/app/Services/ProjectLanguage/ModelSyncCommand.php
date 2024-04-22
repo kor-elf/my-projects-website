@@ -23,6 +23,8 @@ final readonly class ModelSyncCommand
                 'title' => $language->getTitle(),
                 'sort' => $language->getSort(),
                 'is_default' => $language->isDefault(),
+                'system_lang' => $language->getSystemLang(),
+                'iso_code' => $language->getIsoCode(),
             ];
 
             if ($language->getId() !== null) {

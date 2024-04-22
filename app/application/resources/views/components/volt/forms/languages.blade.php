@@ -6,8 +6,10 @@
             <thead class="thead-light">
                 <tr>
                     <th class="border-0 rounded-start">{{ __('validation.attributes.title') }}</th>
-                    <th class="border-0">{{ __('validation.attributes.code') }}</th>
-                    <th class="border-0">{{ __('validation.attributes.sort') }}</th>
+                    <th class="border-0" style="width: 200px;">{{ __('validation.attributes.code') }}</th>
+                    <th class="border-0" style="width: 140px;">{{ __('validation.attributes.sort') }}</th>
+                    <th class="border-0" style="width: 120px;">{{ __('validation.attributes.iso_code') }}</th>
+                    <th class="border-0">{{ __('validation.attributes.system_lang') }}</th>
                     <th class="border-0">{{ __('validation.attributes.is_default') }}</th>
                     <th class="border-0 rounded-end"></th>
                 </tr>

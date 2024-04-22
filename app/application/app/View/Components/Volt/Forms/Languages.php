@@ -29,12 +29,18 @@ final class Languages extends Form
             $default = (int) $default;
         }
         foreach ($value['items'] as $index => $lang) {
+            $systemLang = null;
+            if (!empty($lang['system_lang'])) {
+                $systemLang = (int) $lang['system_lang'];
+            }
             $langs[$index] = [
-                'title' => $lang['title'] ?? '',
-                'code' => $lang['code'] ?? '',
-                'is_default' => ($index === $default),
-                'sort' => $lang['sort'] ?? '',
-                'id' => $lang['id'] ?? null,
+                'title'       => $lang['title'] ?? '',
+                'code'        => $lang['code'] ?? '',
+                'is_default'  => ($index === $default),
+                'sort'        => $lang['sort'] ?? '',
+                'system_lang' => $systemLang,
+                'iso_code'    => $lang['iso_code'] ?? null,
+                'id'          => $lang['id'] ?? null,
             ];
         }
 

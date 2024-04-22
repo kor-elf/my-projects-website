@@ -12,7 +12,7 @@ abstract class Controller extends BaseController
     {
         return \view('site.page-without-translation', [
             'project' => $result->getProject(),
-            'language' => $result->getLanguage(),
+            'websiteTranslations' => $result->getWebsiteTranslations(),
         ]);
     }
 }

@@ -11,11 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            Route::middleware([\App\Http\Middleware\ProjectDomain::class])->group(base_path('routes/web-project.php'));
-            Route::middleware([
-                \App\Http\Middleware\ProjectDomain::class,
-                \App\Http\Middleware\Project::class,
-            ])
+            Route::middleware(['web', \App\Http\Middleware\ProjectDomainAndLanguage::class])->group(base_path('routes/web-project.php'));
+            Route::middleware(['web', \App\Http\Middleware\ProjectAndLanguage::class])
                 ->prefix('project/{project}')
                 ->as('project.')
                 ->group(base_path('routes/web-project.php'));

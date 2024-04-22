@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Cache;
 enum CacheTag: string
 {
     case Project = 'project';
+    case ProjectTranslation = 'project_translation';
 
     public function getCache(): TaggedCache
     {

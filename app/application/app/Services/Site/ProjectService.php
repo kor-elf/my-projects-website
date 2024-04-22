@@ -6,19 +6,18 @@ use App\Models\Project;
 use App\Models\User;
 use App\Dto\Builder\Project as ProjectBuilderDto;
 use App\Repositories\ProjectContentRepository;
-use App\Repositories\ProjectLanguageRepository;
 use App\Repositories\ProjectLinkRepository;
 use App\Repositories\ProjectRepository;
 use App\ServiceResults\ServiceResultArray;
 use App\ServiceResults\ServiceResultError;
 use App\ServiceResults\Site\PagePossibleWithoutTranslation;
 use App\Services\Service;
+use App\Services\WebsiteTranslations;
 
 final class ProjectService extends Service
 {
     public function __construct(
         private readonly ProjectRepository $projectRepository,
-        private readonly ProjectLanguageRepository $projectLanguageRepository,
         private readonly ProjectContentRepository $projectContentRepository,
         private readonly ProjectLinkRepository $projectLinkRepository,
     ) { }
@@ -39,7 +38,7 @@ final class ProjectService extends Service
         ]);
     }
 
-    public function getAboutByProject(Project $project, ?string $languageCode, ?User $user = null): ServiceResultError | PagePossibleWithoutTranslation
+    public function getAboutByProject(Project $project, WebsiteTranslations $websiteTranslations, ?User $user = null): ServiceResultError | PagePossibleWithoutTranslation
     {
         if (
             $project->is_public === false
@@ -47,17 +46,13 @@ final class ProjectService extends Service
         ) {
             return $this->errFobidden(__('Access is denied'));
         }
-        $language = $this->projectLanguageRepository->getProjectLanguageByCodeOrDefault($project, $languageCode);
-        if (!$language) {
-            return $this->errNotFound(__('Language not found'));
-        }
 
         $data = [
             'project'  => $project,
-            'language' => $language,
-            'content'  => $this->projectContentRepository->getContentByLanguageId($project->id, $language->id),
-            'links'    => $this->projectLinkRepository->getLinksByProject($project, $language->id),
+            'websiteTranslations' => $websiteTranslations,
+            'content'  => $this->projectContentRepository->getContentByLanguageId($project->id, $websiteTranslations->getLanguage()->id),
+            'links'    => $this->projectLinkRepository->getLinksByProject($project, $websiteTranslations->getLanguage()->id),
         ];
-        return $this->resultSitePage($project, $language, $data, \is_null($data['content']));
+        return $this->resultSitePage($project, $websiteTranslations, $data, \is_null($data['content']));
     }
 }

@@ -11,4 +11,5 @@ return [
     'Languages' => 'Languages',
     'Last update' => 'Last update',
     'Links project' => 'Links from the project',
+    'Translations' => 'Translations',
 ];

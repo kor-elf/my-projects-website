@@ -7,9 +7,11 @@ use App\Dto\Service\Admin\Project\Language;
 use App\Dto\Service\Admin\Project\Languages;
 use App\Dto\Service\Admin\Project\StoreUpdate;
 use App\Dto\Service\Storage\Storages;
+use App\Enums\Lang;
 use App\Enums\StorageType;
 use App\Rules\HttpHost;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Enum;
 
 class StoreUpdateRequest extends FormRequest implements FormRequestDto
 {
@@ -33,6 +35,8 @@ class StoreUpdateRequest extends FormRequest implements FormRequestDto
             'languages.items.*.title' => ['required', 'string', 'max:255'],
             'languages.items.*.code' => ['required', 'string', 'min:2', 'max:30', 'regex:/^[a-z_]+$/'],
             'languages.items.*.sort' => ['required', 'numeric', 'min:-1000', 'max:1000'],
+            'languages.items.*.system_lang' => ['nullable', new Enum(Lang::class)],
+            'languages.items.*.iso_code' => ['nullable', 'string', 'max:30', 'regex:/^[a-zA-Z-]+$/'],
             'languages.default' => ['required', 'numeric', function (string $attribute, mixed $value, \Closure $fail) {
                 $languages = $this->input('languages.items', []);
                 if (!isset($languages[$value])) {
@@ -81,11 +85,17 @@ class StoreUpdateRequest extends FormRequest implements FormRequestDto
             if ($languageId !== null) {
                 $languageId = (int) $languageId;
             }
+            $systemLang = null;
+            if ($lang['system_lang'] !== null) {
+                $systemLang = Lang::tryFrom((int) $lang['system_lang']);
+            }
             $language = new Language(
                 title:     $lang['title'],
                 code:      $lang['code'],
                 sort:      (int) $lang['sort'],
                 isDefault: ($default === $index),
+                isoCode: $lang['iso_code'] ?? null,
+                systemLang: $systemLang,
                 id: $languageId,
             );
             $languages->addLanguage($language);

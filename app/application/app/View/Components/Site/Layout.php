@@ -4,7 +4,7 @@ namespace app\View\Components\Site;
 
 use App\Enums\StorageType;
 use App\Models\Project;
-use App\Models\ProjectLanguage;
+use App\Services\WebsiteTranslations;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
@@ -12,7 +12,7 @@ final class Layout extends Component
 {
     public function __construct(
         private readonly Project $project,
-        private readonly ProjectLanguage $language,
+        private readonly WebsiteTranslations $websiteTranslations,
     ) { }
 
     public function render(): View
@@ -20,7 +20,7 @@ final class Layout extends Component
         return view('layout.site', [
             'project'  => $this->project,
             'logo'     => $this->project->getStorageOne(StorageType::Logo),
-            'language' => $this->language,
+            'websiteTranslations' => $this->websiteTranslations,
         ]);
     }
 }
