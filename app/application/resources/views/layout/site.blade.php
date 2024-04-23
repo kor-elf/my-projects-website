@@ -37,11 +37,16 @@
                 <div class="menu__title">{{ __('site.Menu') }}</div>
                 <ul>
                     <li><a href="{{ \App\Enums\Site\ProjectSection::Home->url($project, $websiteTranslations->getLanguage()) }}" @class(['active' => request()->route()->named(['home', 'language.home', 'project.home', 'project.language.home'])])>{{ $websiteTranslations->translate('site.About project') }}</a></li>
+                    <li><a href="{{ \App\Enums\Site\ProjectSection::Feedback->url($project, $websiteTranslations->getLanguage()) }}" @class(['active' => request()->route()->named(['feedback', 'language.feedback', 'project.feedback', 'project.language.feedback'])])>{{ $websiteTranslations->translate('site.Feedback') }}</a></li>
                 </ul>
             </nav>
             <div class="section-container">
                 <div class="content">
                     <h1>@yield('h1', '')</h1>
+
+                    @includeWhen($errors->any(), 'layout.site._errors', ['errors' => $errors->all()])
+                    @includeWhen(Session::has('success'), 'layout.site._success', ['success' => Session::get('success')])
+
                     {{ $slot }}
                 </div>
                 <footer class="footer">
@@ -51,5 +56,6 @@
         </div>
     </div>
     @vite('resources/site/js/app.js')
+    @stack('scripts')
 </body>
 </html>

@@ -57,4 +57,9 @@ final class Project extends Model implements StorageContract
     {
         return $this->hasMany(ProjectLink::class);
     }
+
+    public function feedbacks(): HasMany
+    {
+        return $this->hasMany(ProjectFeedback::class);
+    }
 }

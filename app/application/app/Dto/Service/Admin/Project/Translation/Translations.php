@@ -30,6 +30,14 @@ final class Translations
             'site.Choose language',
             'site.Page without translation',
             'site.Project',
+            'site.Feedback',
+            'site.Feedback-send',
+            'site.required field',
+            'site.attributes.name',
+            'site.attributes.email',
+            'site.attributes.message',
+            'site.Message sent successfully',
+            'Server Error',
         ];
     }
 }

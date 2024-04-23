@@ -16,4 +16,5 @@ return [
     'ProjectContent' => 'О проекте',
     'ProjectLink'    => 'Ссылки от проекта',
     'ProjectTranslation' => 'Переводы',
+    'ProjectFeedback'    => 'Обратная связь',
 ];

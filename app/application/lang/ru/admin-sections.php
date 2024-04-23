@@ -12,4 +12,5 @@ return [
     'Last update' => 'Последнее обновление',
     'Links project' => 'Ссылки от проекта',
     'Translations' => 'Переводы',
+    'Feedback' => 'Обратная связь',
 ];

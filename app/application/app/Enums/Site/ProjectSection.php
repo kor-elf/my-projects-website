@@ -8,6 +8,8 @@ use App\Models\ProjectLanguage;
 enum ProjectSection
 {
     case Home;
+    case Feedback;
+    case FeedbackSend;
 
     public function url(Project $project, ?ProjectLanguage $language = null): string
     {
@@ -26,6 +28,9 @@ enum ProjectSection
 
         $route = match ($this) {
             self::Home => \route($prefixProject . 'home' . $prefixLanguage, $parameters, false),
+
+            self::Feedback => \route($prefixProject . 'feedback' . $prefixLanguage, $parameters, false),
+            self::FeedbackSend => \route($prefixProject . 'feedback.send' . $prefixLanguage, $parameters, false),
         };
 
         return $project->http_host . $route;

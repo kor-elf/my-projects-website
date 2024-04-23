@@ -16,4 +16,5 @@ return [
     'ProjectContent' => 'About the project',
     'ProjectLink'    => 'Links from the project',
     'ProjectTranslation' => 'Translations',
+    'ProjectFeedback'    => 'Feedback',
 ];
