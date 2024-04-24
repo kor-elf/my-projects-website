@@ -1,0 +1,16 @@
+.alert-heading{
+    font-weight: $font-weight-bold;
+}
+
+.alert-icon{
+    margin-bottom: .5rem;
+    span{
+        font-size: $alert-icon-font-size;
+    }
+}
+.alert__close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    font-size: 0.7rem;
+}

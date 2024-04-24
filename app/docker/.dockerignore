@@ -1,0 +1,8 @@
+**/*.env
+**/*.env.example
+application/bootstrap/cache/*
+application/storage/**
+application/vendor/**
+application/node_modules/**
+application/public/build/**
+application/public/storage

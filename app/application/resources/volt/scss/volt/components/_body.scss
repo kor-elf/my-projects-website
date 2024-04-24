@@ -1,0 +1,41 @@
+iframe {
+    border: 0;
+}
+
+figcaption,
+figure,
+main {
+    display: block;
+    margin: 0;
+}
+
+main {
+	overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+strong{
+    font-weight: $font-weight-bold;
+}
+
+button:focus {
+    outline: 0;
+}
+
+label {
+    font-weight: $font-weight-bold;
+    margin-bottom:.5rem;
+}
+.label__example {
+    color: #6b7280;
+    font-size: 85%;
+    display: inline-block;
+    font-style: italic;
+
+    strong {
+        font-weight: 600;
+    }
+}
