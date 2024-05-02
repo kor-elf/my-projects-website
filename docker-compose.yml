@@ -17,7 +17,7 @@ services:
     image: redis:3.0-alpine
 
   captcha-app:
-    image: korelf/service-captcha:0.7.0
+    image: korelf/service-captcha:0.8.1
     cap_drop:
       - ALL
     cap_add:
@@ -31,6 +31,35 @@ services:
     env_file: captcha-app/.env
     ports:
       - ${DOCKER_CAPTCHA_PORT}:9000
+  captcha-queue:
+    image: korelf/service-captcha:0.8.1
+    #  restart: always
+    depends_on:
+      - db
+      - captcha-redis
+    environment:
+      CONTAINER_ROLE: queue
+    env_file: captcha-app/.env
+  captcha-reverb:
+    image: korelf/service-captcha:0.8.1
+    #  restart: always
+    depends_on:
+      - db
+      - captcha-redis
+    environment:
+      CONTAINER_ROLE: websockets
+    env_file: captcha-app/.env
+    ports:
+      - ${DOCKER_CAPTCHA_WEBSOCKET_PORT}:9000
+  captcha-scheduler:
+    image: korelf/service-captcha:0.8.1
+    #  restart: always
+    depends_on:
+      - db
+      - captcha-redis
+    environment:
+      CONTAINER_ROLE: scheduler
+    env_file: captcha-app/.env
   captcha-redis:
     image: redis:3.0-alpine
   db:
