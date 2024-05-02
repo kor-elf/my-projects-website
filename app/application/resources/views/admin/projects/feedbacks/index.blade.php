@@ -8,6 +8,7 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0">{{ __('admin-sections.Project') }}</th>
+                        <th class="border-0">{{ __('validation.attributes.date') }}</th>
                         <th class="border-0" style="width: 100%;">{{ __('site.attributes.message') }}</th>
                         <th class="border-0">{{ __('site.attributes.name') }}</th>
                         <th class="border-0">{{ __('site.attributes.email') }}</th>
@@ -17,6 +18,9 @@
                     @foreach($feedbacks as $feedback)
                         <tr>
                             <td>{{ $feedback->project->name }}</td>
+                            <td data-bs-toggle="tooltip" data-bs-placement="top" title="{{ $feedback->created_at->timezone(\App\Helpers\Helpers::getUserTimeZone())->isoFormat('LLL') }}">
+                                {{ $feedback->created_at->diffForHumans() }}
+                            </td>
                             <td>{!! $feedback->message !!}</td>
                             <td>
                                 <p>{{ $feedback->name }}</p>
