@@ -242,6 +242,9 @@ body.mobile-menu-open {
     #mobile-menu {
         display: none;
     }
+    .wrapper .section-container {
+        flex: auto;
+    }
     .main-container {
         flex-direction: row;
     }
@@ -255,6 +258,7 @@ body.mobile-menu-open {
         padding: 7px 10px 7px 0;
     }
     #menu {
+        flex: none;
         background: #eee;
         display: block;
         width: 175px;
