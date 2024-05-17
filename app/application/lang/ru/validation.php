@@ -151,6 +151,8 @@ return [
     'no_type'              => 'Значение поля :attribute может использовать только: :type.',
     'captcha'              => 'Не удалось пройти проверку человеком.',
     'http_host'            => 'Значение поля :attribute не является доменом или имеет некорректный формат.',
+    'parent'               => 'Родитель не может ссылаться на себя.',
+    'parent_cycle_detected' => 'ID категории встречается в родительской цепочке.',
     'attributes'           => [
         'address'                  => 'адрес',
         'affiliate_url'            => 'Партнёрская ссылка',
@@ -301,5 +303,9 @@ return [
         'translations'             => 'переводы',
         'translations.*.code'      => 'код перевода',
         'translations.*.text'      => 'переводы',
+        'parent_id'                => 'родитель',
+        'content.*.title'          => 'заголовок',
+        'content.*.content'        => 'контент',
+        'category_id'              => 'категория',
     ],
 ];

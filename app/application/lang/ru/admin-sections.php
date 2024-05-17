@@ -13,4 +13,7 @@ return [
     'Links project' => 'Ссылки от проекта',
     'Translations' => 'Переводы',
     'Feedback' => 'Обратная связь',
+    'Documentation version' => 'Версия документации',
+    'Documentation' => 'Документация',
+    'Categories' => 'Категории',
 ];

@@ -13,6 +13,7 @@ final class Input extends Form
         private readonly string $type = 'text',
         private readonly ?string $value = '',
         private readonly ?string $example = null,
+        private readonly ?string $allowedCharacters = null,
     ) { }
 
     protected function getName(): string
@@ -40,6 +41,11 @@ final class Input extends Form
         return $this->example;
     }
 
+    public function getAllowedCharacters(): ?string
+    {
+        return $this->allowedCharacters;
+    }
+
     /**
      * @inheritDoc
      */
@@ -52,6 +58,7 @@ final class Input extends Form
             'type' => $this->getType(),
             'value' => $this->getValue(),
             'example' => $this->getExample(),
+            'allowedCharacters' => $this->getAllowedCharacters(),
         ]);
     }
 }
