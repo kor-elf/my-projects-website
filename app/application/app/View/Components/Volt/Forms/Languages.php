@@ -19,7 +19,7 @@ final class Languages extends Form
     private function getValue(): array
     {
         $value = old($this->getRequestName(), null);
-        if (\is_null($value)) {
+        if (\is_null($value) || !isset($value['items']) || !\is_array($value['items'])) {
             return $this->value;
         }
 
