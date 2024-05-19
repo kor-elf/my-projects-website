@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Contracts\Search;
 use App\Models\DocumentationCategory;
+use App\Models\DocumentationVersion;
 use App\Models\ProjectLanguage;
 use App\Services\DocumentationCategory\BuilderCommand;
 use App\Services\Search\CreateSearchInstanceCommand;
@@ -35,9 +36,19 @@ final readonly class DocumentationCategoryRepository
         return DocumentationCategory::query()->where('id', $id)->first();
     }
 
-    public function getCategoryByCode(string $code): ?DocumentationCategory
+    public function getCategoryBySlugWithContent(string $slug, int $versionId, ProjectLanguage $language): ?DocumentationCategory
     {
-        return DocumentationCategory::query()->where('code', $code)->first();
+        $with = [
+            'content' => function (HasOne $hasOne) use ($language) {
+                $hasOne->where('language_id', $language->id);
+            }
+        ];
+
+        return DocumentationCategory::query()
+            ->where('version_id', $versionId)
+            ->where('slug', $slug)
+            ->with($with)
+            ->first();
     }
 
     public function isExistsSlug(int $versionId, string $slug, ?int $exceptId = null): bool

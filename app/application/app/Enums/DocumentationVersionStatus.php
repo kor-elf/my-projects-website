@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use App\Services\WebsiteTranslations;
 use Illuminate\Support\Collection;
 
 enum DocumentationVersionStatus: int
@@ -11,9 +12,18 @@ enum DocumentationVersionStatus: int
     case CurrentVersion = 100;
     case FutureVersion  = 150;
 
-    public function getTitle(): string
+    public function getTitle(?WebsiteTranslations $websiteTranslations = null): string
     {
-        return __('version-status.' . $this->name);
+        if (\is_null($websiteTranslations)) {
+            return __($this->getCodeForTranslation());
+        }
+
+        return $websiteTranslations->translate($this->getCodeForTranslation());
+    }
+
+    public function getCodeForTranslation(): string
+    {
+        return 'version-status.' . $this->name;
     }
 
     public static function toArray(): array

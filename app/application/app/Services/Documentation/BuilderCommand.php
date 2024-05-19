@@ -10,10 +10,12 @@ final readonly class BuilderCommand
 {
     public function execute(Relation | Builder $query, DocumentationBuilderDto $documentationBuilderDto): Relation | Builder
     {
-        if ($documentationBuilderDto->isPublic() !== null) {
-            $query->where('is_public', $documentationBuilderDto->isPublic());
-        }
-
-        return $query;
+        return $query
+            ->when($documentationBuilderDto->isPublic(), function (Builder $query) use ($documentationBuilderDto) {
+                $query->where('is_public', $documentationBuilderDto->isPublic());
+            })
+            ->when($documentationBuilderDto->getCategoryId(), function (Builder $query) use ($documentationBuilderDto) {
+                $query->where('category_id', $documentationBuilderDto->getCategoryId()->getCategoryId());
+            });
     }
 }
