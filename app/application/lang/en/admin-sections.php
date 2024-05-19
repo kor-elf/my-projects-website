@@ -13,4 +13,7 @@ return [
     'Links project' => 'Links from the project',
     'Translations' => 'Translations',
     'Feedback' => 'Feedback',
+    'Documentation version' => 'Documentation version',
+    'Documentation' => 'Documentation',
+    'Categories' => 'Categories',
 ];

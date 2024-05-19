@@ -33,6 +33,11 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\UserLocale::class])-
 
             Route::get('feedbacks', [\App\Http\Controllers\Admin\Projects\FeedbacksController::class, 'project'])->name('feedbacks.index');
 
+            Route::resource('documentation-versions', \App\Http\Controllers\Admin\Projects\DocumentationVersionController::class)->where(['documentation_version' => '[0-9]+']);
+            Route::prefix('documentation-versions/{version}')->as('documentation-versions.')->group(function () {
+                Route::resource('documentations', \App\Http\Controllers\Admin\Projects\DocumentationsController::class)->except(['show'])->where(['documentation' => '[0-9]+']);
+                Route::resource('categories', \App\Http\Controllers\Admin\Projects\DocumentationCategoriesController::class)->except(['show'])->where(['category' => '[0-9]+']);
+            })->where(['version' => '[0-9]+']);
         })->where(['project' => '[0-9]+']);
 
         Route::get('feedbacks', [\App\Http\Controllers\Admin\Projects\FeedbacksController::class, 'index'])->name('feedbacks.index');

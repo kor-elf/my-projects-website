@@ -17,4 +17,6 @@ return [
     'ProjectLink'    => 'Ссылки от проекта',
     'ProjectTranslation' => 'Переводы',
     'ProjectFeedback'    => 'Обратная связь',
+    'Documentation'         => 'Документация',
+    'DocumentationCategory' => 'Категория документации',
 ];

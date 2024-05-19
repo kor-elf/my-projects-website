@@ -256,5 +256,16 @@
     "The link has been deleted": "Ссылка удалена",
     "Language not found": "Язык не найден",
     "Project not found": "Проект не найден",
-    "Translations successfully updated": "Переводы успешно обновлены"
+    "Translations successfully updated": "Переводы успешно обновлены",
+    "allowed characters:": "разрешенные символы:",
+    "Documentation version created successfully": "Версия документации успешно создана",
+    "Documentation version updated successfully": "Версия документации успешно обновлена",
+    "Documentation version successfully removed": "Версия документации успешно удалена",
+    "List": "Список",
+    "Documentation created successfully": "Документация успешно создана",
+    "Documentation updated successfully": "Документация успешно обновлена",
+    "Documentation successfully removed": "Документация успешно удалена",
+    "Category successfully created": "Категория успешно создана",
+    "Category updated successfully": "Категория успешно обновлена",
+    "Category successfully deleted": "Категория успешно удалена"
 }

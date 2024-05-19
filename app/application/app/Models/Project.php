@@ -62,4 +62,9 @@ final class Project extends Model implements StorageContract
     {
         return $this->hasMany(ProjectFeedback::class);
     }
+
+    public function documentationVersions(): HasMany
+    {
+        return $this->hasMany(DocumentationVersion::class);
+    }
 }

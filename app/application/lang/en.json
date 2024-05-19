@@ -256,5 +256,16 @@
     "The link has been deleted": "The link has been deleted",
     "Language not found": "Language not found",
     "Project not found": "Project not found",
-    "Translations successfully updated": "Translations successfully updated"
+    "Translations successfully updated": "Translations successfully updated",
+    "allowed characters:": "allowed characters:",
+    "Documentation version created successfully": "Documentation version created successfully",
+    "Documentation version updated successfully": "Documentation version updated successfully",
+    "Documentation version successfully removed": "Documentation version successfully removed",
+    "List": "List",
+    "Documentation created successfully": "Documentation created successfully",
+    "Documentation updated successfully": "Documentation updated successfully",
+    "Documentation successfully removed": "Documentation successfully removed",
+    "Category successfully created": "Category successfully created",
+    "Category updated successfully": "Category updated successfully",
+    "Category successfully deleted": "Category successfully deleted"
 }

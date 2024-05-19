@@ -13,6 +13,8 @@ export default defineConfig({
 
                 'resources/site/scss/app.scss',
                 'resources/site/js/app.js',
+
+                'resources/prism/app.js',
             ],
             refresh: true,
         }),

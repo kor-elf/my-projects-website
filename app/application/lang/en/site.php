@@ -16,4 +16,9 @@ return [
         'email'   => 'email',
         'message' => 'message',
     ],
+    'Documentation' => 'Documentation',
+    'Documentation not created' => 'Documentation not created',
+    'Choose version' => 'Choose version',
+    'alert-status-not-supported' => 'WARNING! You are viewing the documentation for an older version.',
+    'alert-status-future' => 'WARNING! You\'re browsing the documentation for an upcoming version. The documentation and features of this release are subject to change.',
 ];

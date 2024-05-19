@@ -16,7 +16,6 @@ final class ProjectsController extends Controller
     {
         $user    = $request->user();
         $project = $request->get('project');
-        $websiteTranslations = $request->get('websiteTranslations');
 
         if (\is_null($project)) {
             $with = ['storage'];
@@ -28,7 +27,8 @@ final class ProjectsController extends Controller
             return \view('site.projects.index', $result->getData());
         }
 
-        $result = $this->projectService->getAboutByProject($project, $websiteTranslations, $request->user());
+        $websiteTranslations = $request->get('websiteTranslations');
+        $result = $this->projectService->getAboutByProject($project, $websiteTranslations, $user);
         if ($result->isError()) {
             $this->errors($result);
         }
