@@ -1,7 +1,7 @@
 version: '3.7'
 services:
   app:
-    image: korelf/my-projects-website:0.1.0
+    image: korelf/my-projects-website:0.2.1
     #  restart: always
     depends_on:
       - db
