@@ -16,9 +16,39 @@ services:
       - ./app/application:/var/www/html
     environment:
       CONTAINER_ROLE: app
-      UNIT_SOURCE: '["172.16.0.0/12"]'
+      UNIT_SOURCE: '"172.16.0.0/12"'
+
+  queue:
+    build:
+      context: app
+      dockerfile: docker/Dockerfile
+      target: PRODUCTION
+    #  restart: always
+    depends_on:
+      - db
+      - app-redis
+    environment:
+      CONTAINER_ROLE: queue
+    volumes:
+      - ./app/application:/var/www/html
+
+  scheduler:
+    build:
+      context: app
+      dockerfile: docker/Dockerfile
+      target: PRODUCTION
+    #  restart: always
+    depends_on:
+      - db
+      - app-redis
+    environment:
+      CONTAINER_ROLE: scheduler
+    volumes:
+      - ./app/application:/var/www/html
+
   app-redis:
-    image: redis:3.0-alpine
+    image: redis:3.0-alpine # docker hub
+    # image: docker.mdhub.kor-elf.net/kor-elf/redis:3.0-alpine # MDHub
     #  restart: always
     volumes:
       - ./redis/data:/data
@@ -39,7 +69,7 @@ services:
     env_file: captcha-app/.env
     environment:
       CONTAINER_ROLE: app
-      UNIT_SOURCE: '["172.16.0.0/12"]'
+      UNIT_SOURCE: '"172.16.0.0/12"'
     ports:
       - ${DOCKER_CAPTCHA_PORT}:9000
   captcha-queue:
@@ -72,12 +102,14 @@ services:
       CONTAINER_ROLE: scheduler
     env_file: captcha-app/.env
   captcha-redis:
-    image: redis:3.0-alpine
+    image: redis:3.0-alpine # docker hub
+    # image: docker.mdhub.kor-elf.net/kor-elf/redis:3.0-alpine # MDHub
     #  restart: always
     volumes:
       - ./captcha-app/redis/data:/data
   db:
-    image: docker.io/mysql:8.0.33
+    image: docker.io/mysql:8.0.33 # docker hub
+    # image: docker.mdhub.kor-elf.net/kor-elf/mysql:8.0.33 # MDHub
     command: --default-authentication-plugin=mysql_native_password
     #restart: always
     ports:

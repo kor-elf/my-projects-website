@@ -49,9 +49,11 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="form-group mb-4">
-                            @captcha
-                        </div>
+                        @if($captcha)
+                            <div class="form-group mb-4">
+                                @captcha
+                            </div>
+                        @endif
                     </div>
                     <div class="d-grid">
                         <button type="submit" class="btn btn-gray-800">{{ __('Sign in') }}</button>
