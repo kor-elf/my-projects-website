@@ -13,13 +13,40 @@ services:
       - ${DOCKER_APP_PORT}:9000
     volumes:
       - ./app/application:/var/www/html
+
+  queue:
+    build:
+      context: app
+      dockerfile: docker/Dockerfile
+      target: DEVELOP
+    depends_on:
+      - db
+      - app-redis
+    environment:
+      CONTAINER_ROLE: queue
+    volumes:
+      - ./app/application:/var/www/html
+
+  scheduler:
+    build:
+      context: app
+      dockerfile: docker/Dockerfile
+      target: DEVELOP
+    depends_on:
+      - db
+      - app-redis
+    environment:
+      CONTAINER_ROLE: scheduler
+    volumes:
+      - ./app/application:/var/www/html
+
   app-redis:
     image: redis:3.0-alpine
     volumes:
       - ./redis/data:/data
 
   captcha-app:
-    image: korelf/service-captcha:0.8.1
+    image: korelf/service-captcha:0.8.2
     cap_drop:
       - ALL
     cap_add:
@@ -31,10 +58,13 @@ services:
       - db
       - captcha-redis
     env_file: captcha-app/.env
+    volumes:
+      - ./captcha-app/app/storage/app:/var/www/html/storage/app
+      - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
     ports:
       - ${DOCKER_CAPTCHA_PORT}:9000
   captcha-queue:
-    image: korelf/service-captcha:0.8.1
+    image: korelf/service-captcha:0.8.2
     #  restart: always
     depends_on:
       - db
@@ -42,8 +72,11 @@ services:
     environment:
       CONTAINER_ROLE: queue
     env_file: captcha-app/.env
+    volumes:
+      - ./captcha-app/app/storage/app:/var/www/html/storage/app
+      - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
   captcha-reverb:
-    image: korelf/service-captcha:0.8.1
+    image: korelf/service-captcha:0.8.2
     #  restart: always
     depends_on:
       - db
@@ -51,10 +84,13 @@ services:
     environment:
       CONTAINER_ROLE: websockets
     env_file: captcha-app/.env
+    volumes:
+      - ./captcha-app/app/storage/app:/var/www/html/storage/app
+      - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
     ports:
       - ${DOCKER_CAPTCHA_WEBSOCKET_PORT}:9000
   captcha-scheduler:
-    image: korelf/service-captcha:0.8.1
+    image: korelf/service-captcha:0.8.2
     #  restart: always
     depends_on:
       - db
@@ -62,6 +98,9 @@ services:
     environment:
       CONTAINER_ROLE: scheduler
     env_file: captcha-app/.env
+    volumes:
+      - ./captcha-app/app/storage/app:/var/www/html/storage/app
+      - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
   captcha-redis:
     image: redis:3.0-alpine
     volumes:
