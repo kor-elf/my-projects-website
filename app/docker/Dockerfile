@@ -75,7 +75,7 @@ STOPSIGNAL SIGTERM
 
 ENTRYPOINT ["/home/unit/docker-entrypoint.sh"]
 EXPOSE 9000
-CMD ["unitd", "--no-daemon", "--control", "unix:/var/run/control.unit.sock", "--user", "unit", "--group", "unit"]
+CMD ["/usr/local/bin/start"]
 
 
 FROM BUILD AS DEVELOP
