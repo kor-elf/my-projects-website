@@ -41,7 +41,8 @@ services:
       - ./app/application:/var/www/html
 
   app-redis:
-    image: redis:3.0-alpine
+    image: redis:3.0-alpine # docker hub
+    # image: docker.mdhub.kor-elf.net/kor-elf/redis:3.0-alpine # MDHub
     volumes:
       - ./redis/data:/data
 
@@ -102,11 +103,13 @@ services:
       - ./captcha-app/app/storage/app:/var/www/html/storage/app
       - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
   captcha-redis:
-    image: redis:3.0-alpine
+    image: redis:3.0-alpine # docker hub
+    # image: docker.mdhub.kor-elf.net/kor-elf/redis:3.0-alpine # MDHub
     volumes:
       - ./captcha-app/redis/data:/data
   db:
-    image: docker.io/mysql:8.0.33
+    image: docker.io/mysql:8.0.33 # docker hub
+    # image: docker.mdhub.kor-elf.net/kor-elf/mysql:8.0.33 # MDHub
     command: --default-authentication-plugin=mysql_native_password
     #restart: always
     ports:
