@@ -1,8 +1,8 @@
 version: '3.7'
 services:
   app:
-    #  image: korelf/my-projects-website:0.3.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.0 # MDHub
+    #  image: korelf/my-projects-website:0.3.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.1 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -19,8 +19,8 @@ services:
       - ./app/storage/logs:/var/www/html/storage/logs
 
   queue:
-    #  image: korelf/my-projects-website:0.3.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.0 # MDHub
+    #  image: korelf/my-projects-website:0.3.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.1 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -33,8 +33,8 @@ services:
       - ./app/storage/logs:/var/www/html/storage/logs
 
   scheduler:
-    #  image: korelf/my-projects-website:0.3.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.0 # MDHub
+    #  image: korelf/my-projects-website:0.3.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.1 # MDHub
     #  restart: always
     depends_on:
       - db
