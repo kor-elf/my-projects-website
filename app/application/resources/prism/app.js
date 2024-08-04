@@ -19,6 +19,9 @@ import "prismjs/components/prism-docker.js";
 import "prismjs/components/prism-diff.js";
 import "prismjs/components/prism-php.js";
 import "prismjs/components/prism-yaml.js";
+import "prismjs/components/prism-bash.js"
+import "prismjs/components/prism-json.js"
+import "prismjs/components/prism-toml.js"
 
 
 import "prismjs/plugins/toolbar/prism-toolbar.css";
