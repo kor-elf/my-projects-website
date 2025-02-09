@@ -17,5 +17,6 @@ final class ProjectContent extends Model implements StorageContract
     protected $fillable = [
         'title',
         'description',
+        'language_id',
     ];
 }

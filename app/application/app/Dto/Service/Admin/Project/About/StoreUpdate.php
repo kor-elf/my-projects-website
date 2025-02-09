@@ -11,6 +11,7 @@ final readonly class StoreUpdate extends Dto
         private string $title,
         private string $description,
         private Storages $storages,
+        private bool $isTranslateAutomatically = false,
     ) { }
 
     public function getTitle(): string
@@ -26,5 +27,10 @@ final readonly class StoreUpdate extends Dto
     public function getStorages(): Storages
     {
         return $this->storages;
+    }
+
+    public function isTranslateAutomatically(): bool
+    {
+        return $this->isTranslateAutomatically;
     }
 }
