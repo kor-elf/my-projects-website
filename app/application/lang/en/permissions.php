@@ -9,6 +9,8 @@ return [
     'Allowed to edit'   => 'Allowed to edit',
     'Allowed to delete' => 'Allowed to delete',
 
+    'Setting up automatic translation' => 'Setting up automatic translation',
+
     'Administrative panel allowed' => 'Administrative panel allowed',
     'AdminPanel'                   => 'Administrative panel allowed',
 

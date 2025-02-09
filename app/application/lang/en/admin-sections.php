@@ -16,4 +16,5 @@ return [
     'Documentation version' => 'Documentation version',
     'Documentation' => 'Documentation',
     'Categories' => 'Categories',
+    'Setting up automatic translation' => 'Setting up automatic translation',
 ];

@@ -308,5 +308,8 @@ return [
         'content.*.content'        => 'контент',
         'category_id'              => 'категория',
         'content_images'           => 'изображения контента',
+        'source_language_id'       => 'идентификатор исходного языка',
+        'translate_from_language'  => 'перевести с языка',
+        'translate-automatically.*' => 'переводить автоматически',
     ],
 ];
