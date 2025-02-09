@@ -32,6 +32,7 @@ final class StoreUpdateRequest extends FormRequest implements FormRequestDto
             'content.*.title' => ['required', 'string', 'max:255'],
             'content.*.content' => ['nullable', 'string'],
             'content.*.content_images.*.file' => ['numeric', 'min:1'],
+            'translate-automatically.*' => ['nullable', 'boolean'],
         ];
     }
 
@@ -60,6 +61,7 @@ final class StoreUpdateRequest extends FormRequest implements FormRequestDto
                 title:      $content['title'],
                 content:    $content['content'] ?? '',
                 storages:   $this->contentStorages($content),
+                isTranslateAutomatically: (bool) $this->input('translate-automatically.' . $languageId, false),
             ));
         }
         return $contents;
