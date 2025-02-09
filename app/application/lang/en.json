@@ -271,5 +271,6 @@
     "Category successfully deleted": "Category successfully deleted",
     "Old Files deleted": "Old Files deleted",
     "Automatic translation": "Automatic translation",
-    "The settings were saved successfully": "The settings were saved successfully"
+    "The settings were saved successfully": "The settings were saved successfully",
+    "Category not found": "Category not found"
 }

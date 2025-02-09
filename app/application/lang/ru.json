@@ -271,5 +271,6 @@
     "Category successfully deleted": "Категория успешно удалена",
     "Old Files deleted": "Старые файлы удалены",
     "Automatic translation": "Автоматический перевод",
-    "The settings were saved successfully": "Настройки успешно сохранены"
+    "The settings were saved successfully": "Настройки успешно сохранены",
+    "Category not found": "Категория не найдена"
 }

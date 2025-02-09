@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use App\Models\DocumentationCategoryContent;
 use App\Models\DocumentationContent;
 use App\Models\Project;
 use App\Models\ProjectContent;
@@ -11,13 +12,15 @@ enum Morph: int
     case Project = 1;
     case DocumentationContent = 2;
     case ProjectContent = 3;
+    case DocumentationCategoryContent = 4;
 
     public function getPathModel(): string
     {
         return match ($this) {
-            self::Project              => Project::class,
-            self::DocumentationContent => DocumentationContent::class,
-            self::ProjectContent       => ProjectContent::class,
+            self::Project                      => Project::class,
+            self::DocumentationContent         => DocumentationContent::class,
+            self::ProjectContent               => ProjectContent::class,
+            self::DocumentationCategoryContent => DocumentationCategoryContent::class,
         };
     }
 
