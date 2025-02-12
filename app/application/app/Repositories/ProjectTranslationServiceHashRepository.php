@@ -19,7 +19,6 @@ final readonly class ProjectTranslationServiceHashRepository
         $query = ProjectTranslationServiceHash::query()
             ->where('morph_type', $morph)
             ->where('morph_id', $morphId)
-            ->whereIn('language_id', $languages)
             ->when($languages, function (Builder $query) use ($languages) {
                 $query->whereIn('language_id', $languages);
             })
