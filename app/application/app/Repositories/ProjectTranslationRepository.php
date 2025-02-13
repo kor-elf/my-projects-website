@@ -22,4 +22,13 @@ final readonly class ProjectTranslationRepository
         $query = ProjectTranslation::query()->withTrashed()->where('project_id', $projectId)->where('language_id', $languageId);
         return $this->createSearchInstanceCommand->execute($query);
     }
+
+    public function getProjectTranslationByCodes(int $projectId, int $languageId, array $codes): Search
+    {
+        $query = ProjectTranslation::query()
+            ->where('project_id', $projectId)
+            ->where('language_id', $languageId)
+            ->whereIn('code', $codes);
+        return $this->createSearchInstanceCommand->execute($query);
+    }
 }
