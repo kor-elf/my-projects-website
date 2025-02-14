@@ -1,4 +1,9 @@
 @csrf
+@if($serviceTranslationEnable)
+    <x-volt.forms.checkbox :title="__('Automatic translation')" name="translate-automatically"
+                           :user-value="1" class="language-content" checkbox-value="1"
+                           not-checked-value="0"/>
+@endif
 <x-volt.forms.input :title="__('validation.attributes.title')" name="title" type="text" :value="$content->title" required autofocus />
 <x-volt.forms.textarea-wysiwyg
     :title="__('validation.attributes.description')"

@@ -256,6 +256,7 @@
     "The link has been deleted": "The link has been deleted",
     "Language not found": "Language not found",
     "Project not found": "Project not found",
+    "Documentation not found": "Documentation not found",
     "Translations successfully updated": "Translations successfully updated",
     "allowed characters:": "allowed characters:",
     "Documentation version created successfully": "Documentation version created successfully",
@@ -268,5 +269,8 @@
     "Category successfully created": "Category successfully created",
     "Category updated successfully": "Category updated successfully",
     "Category successfully deleted": "Category successfully deleted",
-    "Old Files deleted": "Old Files deleted"
+    "Old Files deleted": "Old Files deleted",
+    "Automatic translation": "Automatic translation",
+    "The settings were saved successfully": "The settings were saved successfully",
+    "Category not found": "Category not found"
 }

@@ -16,4 +16,5 @@ return [
     'Documentation version' => 'Версия документации',
     'Documentation' => 'Документация',
     'Categories' => 'Категории',
+    'Setting up automatic translation' => 'Настройка автоматического перевода',
 ];

@@ -256,6 +256,7 @@
     "The link has been deleted": "Ссылка удалена",
     "Language not found": "Язык не найден",
     "Project not found": "Проект не найден",
+    "Documentation not found": "Документация не найдена",
     "Translations successfully updated": "Переводы успешно обновлены",
     "allowed characters:": "разрешенные символы:",
     "Documentation version created successfully": "Версия документации успешно создана",
@@ -268,5 +269,8 @@
     "Category successfully created": "Категория успешно создана",
     "Category updated successfully": "Категория успешно обновлена",
     "Category successfully deleted": "Категория успешно удалена",
-    "Old Files deleted": "Старые файлы удалены"
+    "Old Files deleted": "Старые файлы удалены",
+    "Automatic translation": "Автоматический перевод",
+    "The settings were saved successfully": "Настройки успешно сохранены",
+    "Category not found": "Категория не найдена"
 }

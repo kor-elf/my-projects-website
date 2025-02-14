@@ -9,6 +9,8 @@ return [
     'Allowed to edit'   => 'Разрешено редактировать',
     'Allowed to delete' => 'Разрешено удалять',
 
+    'Setting up automatic translation' => 'Настройка автоматического перевода',
+
     'Administrative panel allowed' => 'Административная панель разрешена',
     'AdminPanel'                   => 'Административная панель разрешена',
 

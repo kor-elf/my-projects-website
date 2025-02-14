@@ -8,6 +8,7 @@
         "php": "^8.3",
         "intervention/image-laravel": "^1.2",
         "kor-elf/captcha-rule-for-laravel": "^1.0",
+        "kor-elf/translate-laravel": "1.3.0",
         "laravel/framework": "^11.0",
         "laravel/tinker": "^2.9",
         "staudenmeir/laravel-adjacency-list": "^1.0"

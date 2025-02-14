@@ -1,8 +1,8 @@
 version: '3.7'
 services:
   app:
-    #  image: korelf/my-projects-website:0.3.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.1 # MDHub
+    #  image: korelf/my-projects-website:0.4.0 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.4.0 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -17,10 +17,11 @@ services:
     volumes:
       - ./app/storage/app:/var/www/html/storage/app
       - ./app/storage/logs:/var/www/html/storage/logs
+      # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   queue:
-    #  image: korelf/my-projects-website:0.3.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.1 # MDHub
+    #  image: korelf/my-projects-website:0.4.0 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.4.0 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -31,10 +32,11 @@ services:
     volumes:
       - ./app/storage/app:/var/www/html/storage/app
       - ./app/storage/logs:/var/www/html/storage/logs
+      # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   scheduler:
-    #  image: korelf/my-projects-website:0.3.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.3.1 # MDHub
+    #  image: korelf/my-projects-website:0.4.0 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.4.0 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -45,10 +47,10 @@ services:
     volumes:
       - ./app/storage/app:/var/www/html/storage/app
       - ./app/storage/logs:/var/www/html/storage/logs
+      # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   app-redis:
     image: redis:3.0-alpine # docker hub
-    # image: docker.mdhub.kor-elf.net/kor-elf/redis:3.0-alpine # MDHub
     #  restart: always
     volumes:
       - ./redis/data:/data
@@ -103,13 +105,11 @@ services:
     env_file: captcha-app/.env
   captcha-redis:
     image: redis:3.0-alpine # docker hub
-    # image: docker.mdhub.kor-elf.net/kor-elf/redis:3.0-alpine # MDHub
     #  restart: always
     volumes:
       - ./captcha-app/redis/data:/data
   db:
     image: docker.io/mysql:8.0.33 # docker hub
-    # image: docker.mdhub.kor-elf.net/kor-elf/mysql:8.0.33 # MDHub
     command: --default-authentication-plugin=mysql_native_password
     #restart: always
     ports:

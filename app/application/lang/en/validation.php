@@ -308,5 +308,9 @@ return [
         'content.*.content'        => 'content',
         'category_id'              => 'category',
         'content_images'           => 'content images',
+        'source_language_id'       => 'source language identifier',
+        'translate_from_language'  => 'translate from language',
+        'translate-automatically'   => 'translate automatically',
+        'translate-automatically.*' => 'translate automatically',
     ],
 ];
