@@ -2,9 +2,9 @@
 
 namespace App\Http\Middleware;
 
-use App\Enums\CacheTag;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -21,7 +21,7 @@ final class ProjectDomainAndLanguage extends ProjectLanguage
         }
 
         $seconds = 3600;
-        $project = CacheTag::Project->getCache()->remember(self::class . $httpHost, $seconds, function () use ($httpHost) {
+        $project = Cache::remember(self::class . $httpHost, $seconds, function () use ($httpHost) {
             return $this->projectRepository->getProjectByHttpHost($httpHost) ?? false;
         });
         if ($project === false) {
