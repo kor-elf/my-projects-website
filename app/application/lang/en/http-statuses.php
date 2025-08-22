@@ -81,4 +81,5 @@ return [
     '598'          => 'Network Read Timeout Error',
     '599'          => 'Network Connect Timeout Error',
     'unknownError' => 'Unknown Error',
+    'csrfError'    => 'It looks like your session has expired. Please try again.',
 ];
