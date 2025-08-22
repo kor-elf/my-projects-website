@@ -37,6 +37,7 @@ final class Documentation extends Model
         'slug',
         'is_public',
         'category_id',
+        'sort',
     ];
 
     /**
