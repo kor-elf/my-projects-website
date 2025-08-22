@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Enums\CacheTag;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 use Closure;
 
@@ -17,7 +17,7 @@ final class ProjectAndLanguage extends ProjectLanguage
         }
 
         $seconds = 3600;
-        $project = CacheTag::Project->getCache()->remember(self::class . $projectCode, $seconds, function () use ($projectCode) {
+        $project = Cache::remember(self::class . $projectCode, $seconds, function () use ($projectCode) {
             return $this->projectRepository->getProjectByCode($projectCode) ?? false;
         });
         if ($project === false) {

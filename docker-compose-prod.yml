@@ -1,4 +1,4 @@
-version: '3.7'
+#version: '3.7'
 services:
   app:
     build:
@@ -16,7 +16,7 @@ services:
       - ./app/application:/var/www/html
     environment:
       CONTAINER_ROLE: app
-      UNIT_SOURCE: '"172.16.0.0/12"'
+      UNIT_SOURCE: "172.16.0.0/12"
 
   queue:
     build:

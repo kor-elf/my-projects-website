@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Enums\CacheTag;
+use Illuminate\Support\Facades\Cache;
 
 final readonly class ClearCacheCommandHandler
 {
-    public function byTag(CacheTag $tag): void
+    public function all(): void
     {
-        $tag->getCache()->flush();
+        Cache::flush();
     }
 }

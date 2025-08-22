@@ -2,9 +2,9 @@
 
 namespace app\View\Components\Site;
 
-use App\Enums\CacheTag;
 use App\Models\Project;
 use App\Services\WebsiteTranslations;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 use Illuminate\View\View;
@@ -24,7 +24,7 @@ final class ChooseLanguage extends Component
         }
 
         $seconds = 3600 * 12;
-        $languages = CacheTag::Project->getCache()->remember(self::class . $this->project->id, $seconds, function () {
+        $languages = Cache::remember(self::class . $this->project->id, $seconds, function () {
             return $this->project->languages;
         });
 

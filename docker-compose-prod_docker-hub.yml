@@ -1,8 +1,8 @@
-version: '3.7'
+#version: '3.7'
 services:
   app:
-    #  image: korelf/my-projects-website:0.4.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.4.0 # MDHub
+    #  image: korelf/my-projects-website:0.5.0 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.5.0 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -13,15 +13,15 @@ services:
     env_file: app/.env
     environment:
       CONTAINER_ROLE: app
-      UNIT_SOURCE: '"172.16.0.0/12"'
+      UNIT_SOURCE: "172.16.0.0/12"
     volumes:
       - ./app/storage/app:/var/www/html/storage/app
       - ./app/storage/logs:/var/www/html/storage/logs
       # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   queue:
-    #  image: korelf/my-projects-website:0.4.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.4.0 # MDHub
+    #  image: korelf/my-projects-website:0.5.0 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.5.0 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -35,8 +35,8 @@ services:
       # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   scheduler:
-    #  image: korelf/my-projects-website:0.4.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.4.0 # MDHub
+    #  image: korelf/my-projects-website:0.5.0 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website:0.5.0 # MDHub
     #  restart: always
     depends_on:
       - db

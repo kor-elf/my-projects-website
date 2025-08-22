@@ -42,6 +42,20 @@ if [ "$role" = "app" ]; then
       if /usr/bin/find "/docker-entrypoint.d/" -mindepth 1 -print -quit 2>/dev/null | /bin/grep -q .; then
           echo "$0: /docker-entrypoint.d/ is not empty, applying initial configuration..."
 
+          if [[ -n "${UNIT_SOURCE:-}" ]]; then
+            config="/docker-entrypoint.d/config.json"
+            tmp="$(mktemp)"
+            jq --arg src "${UNIT_SOURCE}" '
+              .listeners["*:9000"].forwarded.source =
+                ( $src
+                  | split(",")
+                  | map( gsub("^\\s+|\\s+$"; "") )    # trim пробелы
+                  | map( select(. != "") )            # убрать пустые
+                )
+            ' "$config" > "$tmp"
+            mv "$tmp" "$config"
+          fi
+
           echo "$0: Looking for certificate bundles in /docker-entrypoint.d/..."
           for f in $(/usr/bin/find /docker-entrypoint.d/ -type f -name "*.pem"); do
               echo "$0: Uploading certificates bundle: $f"
@@ -59,12 +73,6 @@ if [ "$role" = "app" ]; then
               echo "$0: Applying configuration $f";
               curl_put $f "config"
           done
-
-          if [ ! -z ${UNIT_SOURCE+x} ]
-          then
-              echo $UNIT_SOURCE > /docker-entrypoint.d/unit_source.json
-              curl_put "/docker-entrypoint.d/unit_source.json" "config/listeners/*:9000/forwarded/source"
-          fi
 
           echo "$0: Looking for shell scripts in /docker-entrypoint.d/..."
           for f in $(/usr/bin/find /docker-entrypoint.d/ -type f -name "*.sh"); do

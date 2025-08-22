@@ -2,13 +2,12 @@
 
 namespace App\View\Components\Site;
 
-use App\Enums\CacheTag;
 use App\Models\DocumentationVersion;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\WebsiteTranslations;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
@@ -29,8 +28,7 @@ final class ChooseVersion extends Component
         }
 
         $seconds = 3600 * 12;
-        $versions = CacheTag::DocumantationVersion->getCache()
-            ->remember(self::class . $this->project->id . '-' . $isPublic ?? 0, $seconds, function () use ($isPublic) {
+        $versions = Cache::remember(self::class . $this->project->id . '-' . $isPublic ?? 0, $seconds, function () use ($isPublic) {
                 return $this->project->documentationVersions()
                     ->when($isPublic, function (Builder $query) {
                         $query->where('is_public', 1);

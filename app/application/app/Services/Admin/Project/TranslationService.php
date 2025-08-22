@@ -5,7 +5,6 @@ namespace App\Services\Admin\Project;
 use App\Dto\Service\Admin\Project\Translation\Translations;
 use App\Dto\Service\Admin\Project\Translation\Translation;
 use App\Dto\Service\Admin\Project\Translation\Update;
-use App\Enums\CacheTag;
 use App\Jobs\Translate\ProcessTranslationText;
 use App\Models\ProjectTranslation;
 use App\Models\User;
@@ -83,7 +82,7 @@ final class TranslationService extends Service
             DB::transaction(function () use ($data, $project, $language) {
                 $this->translationModelSyncCommand->execute($project, $language, $data->getTranslations());
             });
-            $this->clearCacheCommandHandler->byTag(CacheTag::ProjectTranslation);
+            $this->clearCacheCommandHandler->all();
             if (\config('translation_service.enable', false)) {
                 $this->translateContent($projectId, $languageId, $data);
             }

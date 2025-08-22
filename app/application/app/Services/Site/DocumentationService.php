@@ -3,7 +3,6 @@
 namespace App\Services\Site;
 
 use App\Dto\Service\Site\Documentation;
-use App\Enums\CacheTag;
 use App\Enums\DocumentationVersionStatus;
 use App\Models\DocumentationCategory;
 use App\Models\Documentation as ModelDocumentation;
@@ -22,6 +21,7 @@ use App\Dto\Builder\Documentation as DocumentationBuilderDto;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 final class DocumentationService extends Service
 {
@@ -37,8 +37,7 @@ final class DocumentationService extends Service
         if ($user?->cannot('viewAny', DocumentationVersion::class)) {
             $isPublic = 1;
         }
-        $version = CacheTag::DocumantationVersion->getCache()
-            ->remember(self::class . $project->id . '_' . $isPublic ?? 0, $seconds, function () use ($project, $isPublic) {
+        $version = Cache::remember(self::class . $project->id . '_' . $isPublic ?? 0, $seconds, function () use ($project, $isPublic) {
                 $versions = $project->documentationVersions()
                     ->when($isPublic, function (Builder $query) {
                         $query->where('is_public', 1);

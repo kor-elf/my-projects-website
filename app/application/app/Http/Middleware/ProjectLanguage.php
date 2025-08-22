@@ -2,13 +2,13 @@
 
 namespace App\Http\Middleware;
 
-use App\Enums\CacheTag;
 use App\Models\Project;
 use App\Repositories\ProjectLanguageRepository;
 use App\Repositories\ProjectRepository;
 use App\Repositories\ProjectTranslationRepository;
 use App\Services\WebsiteTranslations;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 
 abstract class ProjectLanguage
 {
@@ -21,7 +21,7 @@ abstract class ProjectLanguage
     protected function getWebsiteTranslations(Project $project, ?string $languageCode): ?WebsiteTranslations
     {
         $seconds = 3600 * 3;
-        $language = CacheTag::Project->getCache()->remember(self::class . $project->id . '-' . $languageCode, $seconds, function () use ($project, $languageCode) {
+        $language = Cache::remember(self::class . $project->id . '-' . $languageCode, $seconds, function () use ($project, $languageCode) {
             return $this->projectLanguageRepository->getProjectLanguageByCodeOrDefault($project, $languageCode) ?? false;
         });
         if ($language === false) {
@@ -34,7 +34,7 @@ abstract class ProjectLanguage
         }
 
         $seconds = 3600 * 24;
-        $translations = CacheTag::ProjectTranslation->getCache()->remember(self::class . '-translations-' . $project->id . '-' . $language->id, $seconds, function () use ($project, $language) {
+        $translations = Cache::remember(self::class . '-translations-' . $project->id . '-' . $language->id, $seconds, function () use ($project, $language) {
             return $this->projectTranslationRepository->getProjectTranslations($project->id, $language->id)->all()->pluck('text', 'code')->toArray();
         });
 
