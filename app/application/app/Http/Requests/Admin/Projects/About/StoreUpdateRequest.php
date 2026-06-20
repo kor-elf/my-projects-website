@@ -34,7 +34,7 @@ final class StoreUpdateRequest extends FormRequest implements FormRequestDto
     {
         return new StoreUpdate(
             title: $this->input('title'),
-            description: $this->input('description'),
+            description: (string) $this->input('description', ''),
             storages: $this->storages(),
             isTranslateAutomatically: (bool) $this->input('translate-automatically', false),
         );
