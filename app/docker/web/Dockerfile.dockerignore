@@ -1,0 +1,3 @@
+application/public/*.php
+application/public/**/*.php
+application/public/.htaccess

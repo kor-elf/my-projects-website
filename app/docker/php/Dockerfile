@@ -1,23 +1,4 @@
-FROM docker.io/php:8.3-zts-alpine3.18 AS unit_builder
-
-ARG UNIT_VERSION=1.31.1
-
-RUN apk --no-cache add pcre2-dev gcc git musl-dev make && \
-    mkdir -p /usr/lib/unit/modules && \
-    git clone https://github.com/nginx/unit.git && \
-    cd unit && \
-    git checkout $UNIT_VERSION && \
-    ./configure --prefix=/var --statedir=/var/lib/unit --runstatedir=/var/run --control=unix:/run/unit/control.unit.sock --log=/var/log/unit.log --user=www-data --group=www-data --tmpdir=/tmp --modulesdir=/var/lib/unit/modules && \
-    ./configure php && \
-    make && \
-    make install
-
-FROM docker.io/php:8.3-zts-alpine3.18 AS build
-
-COPY --from=unit_builder /var/sbin/unitd /usr/sbin/unitd
-COPY --from=unit_builder /var/lib/unit/ /var/lib/unit/
-
-COPY docker/unit-config.json /docker-entrypoint.d/config.json
+FROM docker.io/php:8.5-fpm-alpine3.23 AS build
 
 RUN apk --no-cache add pcre2 libbz2 libpng libwebp libjpeg-turbo icu-libs freetype oniguruma libzip jq \
     && apk add --no-cache --virtual .phpize-deps icu-dev libpng-dev bzip2-dev libwebp-dev libjpeg-turbo-dev freetype-dev oniguruma-dev libzip-dev pcre2-dev ${PHPIZE_DEPS} \
@@ -30,7 +11,7 @@ RUN apk --no-cache add pcre2 libbz2 libpng libwebp libjpeg-turbo icu-libs freety
         mysqli pdo_mysql \
         intl mbstring \
         zip pcntl \
-        exif opcache bz2 \
+        exif bz2 \
         calendar \
     && pear update-channels && pecl update-channels \
     && pecl install redis && docker-php-ext-enable redis \
@@ -44,36 +25,35 @@ RUN apk --no-cache add pcre2 libbz2 libpng libwebp libjpeg-turbo icu-libs freety
     && mkdir -p /tmp/php/upload \
     && mkdir -p /tmp/php/sys \
     && mkdir -p /tmp/php/session \
-    && chown -R www-data:www-data /tmp/php \
-    && ln -sf /dev/stdout /var/log/unit.log \
-    && addgroup -S unit && adduser -S unit -G unit
+    && chown -R www-data:www-data /tmp/php
+
+COPY docker/php/conf/app-fpm.conf /usr/local/etc/php-fpm.d/app-fpm.conf
 
 FROM build AS app_build_for_production
 WORKDIR /home/app
 
 COPY application /home/app
 
-RUN apk --no-cache add git nodejs npm \
+RUN apk --no-cache add git  \
     && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
     && composer install --optimize-autoloader --no-dev \
-    && npm install && npm run build \
-    && rm -rf /home/app/node_modules /home/app/.env
+    && rm -rf /home/app/.env
 
 
 FROM build AS production
 
 COPY --from=app_build_for_production /home/app /var/www/html
-COPY docker/docker-entrypoint_prod.sh /home/unit/docker-entrypoint.sh
-COPY docker/start.sh /usr/local/bin/start
+COPY docker/php/start.sh /usr/local/bin/start
 
 WORKDIR /var/www/html
 
-RUN chmod 755 /home/unit/docker-entrypoint.sh \
+RUN chown -R www-data:www-data /var/www/html \
     && chmod 755 /usr/local/bin/start
 
 STOPSIGNAL SIGTERM
 
-ENTRYPOINT ["/home/unit/docker-entrypoint.sh"]
+USER www-data
+
 EXPOSE 9000
 CMD ["/usr/local/bin/start"]
 
@@ -82,17 +62,15 @@ FROM build AS develop
 
 WORKDIR /var/www/html
 
-COPY docker/docker-entrypoint_dev.sh /home/unit/docker-entrypoint.sh
-COPY docker/start.sh /usr/local/bin/start
+COPY docker/php/start.sh /usr/local/bin/start
 
 STOPSIGNAL SIGTERM
 
-RUN chmod 755 /home/unit/docker-entrypoint.sh \
-    && chmod 755 /usr/local/bin/start \
+RUN chmod 755 /usr/local/bin/start \
     && apk --no-cache add git nodejs npm \
     && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-ENTRYPOINT ["/home/unit/docker-entrypoint.sh"]
+USER www-data
 
 EXPOSE 9000
 CMD ["/usr/local/bin/start"]
