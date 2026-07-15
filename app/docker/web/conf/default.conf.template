@@ -11,7 +11,7 @@ server {
 
     disable_symlinks if_not_owner from=/usr/share/nginx/html;
 
-    index index.php index.html;
+    index index.html;
     root /usr/share/nginx/html;
 
     ${GZIP_BLOCK}
