@@ -10,7 +10,7 @@ final readonly class DocumentationVersion
 {
     public function handle(Request $request, \Closure $next): Response
     {
-        $project = $request->get('project');
+        $project = $request->attributes->get('project');
         $versionSlug = $request->route()?->parameter('version');
         if ($versionSlug === null || $project === null) {
             \abort(Response::HTTP_NOT_FOUND);

@@ -10,7 +10,7 @@ final class IsWebsiteTranslations
 {
     public function handle(Request $request, \Closure $next): Response
     {
-        $websiteTranslations = $request->get('websiteTranslations');
+        $websiteTranslations = $request->attributes->get('websiteTranslations');
         if (\is_null($websiteTranslations)) {
             \abort(Response::HTTP_NOT_FOUND);
         }

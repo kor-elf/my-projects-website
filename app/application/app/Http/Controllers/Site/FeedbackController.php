@@ -17,16 +17,16 @@ final class FeedbackController extends Controller
     public function index(Request $request): View
     {
         return view('site.feedback.index', [
-            'project'             => $request->get('project'),
-            'websiteTranslations' => $request->get('websiteTranslations'),
+            'project'             => $request->attributes->get('project'),
+            'websiteTranslations' => $request->attributes->get('websiteTranslations'),
             'captcha'             => config('app.captcha', false),
         ]);
     }
 
     public function send(SendRequest $request): RedirectResponse
     {
-        $project = $request->get('project');
-        $websiteTranslations = $request->get('websiteTranslations');
+        $project = $request->attributes->get('project');
+        $websiteTranslations = $request->attributes->get('websiteTranslations');
         $user = $request->user();
         $data = $request->getDto();
 
