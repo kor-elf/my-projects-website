@@ -3,7 +3,7 @@
     {{ __('admin-sections.Project') . ': ' . $project->name . ' (' . $version->title . ')' }}
 @endsection
 <x-admin.layout>
-    @include('admin.projects.documentation-categories._top')
+    @include('admin.projects.documentation-versions.documentation-categories._top')
     <div class="card border-0 shadow mb-4">
         <div class="card-body">
             <h3 id="category" class="mb-4">{{ __('admin-sections.Categories') }}</h3>
