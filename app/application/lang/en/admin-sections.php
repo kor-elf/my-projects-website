@@ -17,4 +17,6 @@ return [
     'Documentation' => 'Documentation',
     'Categories' => 'Categories',
     'Setting up automatic translation' => 'Setting up automatic translation',
+    'Documentation not found' => 'Documentation not found',
+    'No categories found' => 'No categories found',
 ];

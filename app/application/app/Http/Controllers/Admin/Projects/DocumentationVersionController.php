@@ -35,10 +35,10 @@ final class DocumentationVersionController extends Controller
         return view('admin/projects/documentation-versions/index', $result->getData());
     }
 
-    public function show(int $projectId, int $id, Request $request): View
+    public function show(int $projectId, int $id, Request $request, ?int $category = null): View
     {
         $user = $request->user();
-        $result = $this->documentationVersionService->show($projectId, $id, $user);
+        $result = $this->documentationVersionService->show($projectId, $id, $category, $user);
         if ($result->isError()) {
             $this->errors($result);
         }
