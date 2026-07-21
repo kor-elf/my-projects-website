@@ -75,7 +75,7 @@ final class DocumentationCategoryService extends Service
         ]);
     }
 
-    public function create(int $projectId, int $versionId, User $user): ServiceResultError | ServiceResultArray
+    public function create(int $projectId, int $versionId, User $user, ?int $parentId = null): ServiceResultError | ServiceResultArray
     {
         $version = $this->documentationVersionRepository->getVersionById($versionId);
         $project = $version?->project;
@@ -88,10 +88,15 @@ final class DocumentationCategoryService extends Service
         }
 
         $defaultLanguage = $project->languages->where('is_default', 1)->first();
+        $category = new DocumentationCategory();
+        if ($parentId !== null) {
+            $category->parent_id = $parentId;
+        }
+
         return $this->result([
             'version'  => $version,
             'project'  => $project,
-            'category' => new DocumentationCategory(),
+            'category' => $category,
             'categories' => $this->documentationCategoryRepository->getForSelect($version, $defaultLanguage),
             'serviceTranslationEnable' => config('translation_service.enable', false),
         ]);
