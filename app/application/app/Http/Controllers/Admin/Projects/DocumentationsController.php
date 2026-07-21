@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Projects;
 
 use App\Dto\QuerySettingsDto;
 use App\Http\Controllers\Admin\Controller;
+use App\Http\Requests\Admin\Projects\Documentations\CreateRequest;
 use App\Http\Requests\Admin\Projects\Documentations\IndexRequest;
 use App\Http\Requests\Admin\Projects\Documentations\StoreUpdateRequest;
 use App\Services\Admin\Project\DocumentationService;
@@ -32,18 +33,23 @@ final class DocumentationsController extends Controller
             $this->errors($result);
         }
 
-        return view('admin/projects/documentations/index', $result->getData());
+        return view('admin/projects/documentation-versions/documentations/index', $result->getData());
     }
 
-    public function create(int $projectId, int $versionId, Request $request): View
+    public function create(int $projectId, int $versionId, CreateRequest $request): View
     {
+        $categoryId = null;
+        if ($request->has('category')) {
+            $categoryId = (int) $request->input('category');
+        }
+
         $user = $request->user();
-        $result = $this->documentationService->create($projectId, $versionId, $user);
+        $result = $this->documentationService->create($projectId, $versionId, $user, $categoryId);
         if ($result->isError()) {
             $this->errors($result);
         }
 
-        return view('admin/projects/documentations/create', $result->getData());
+        return view('admin/projects/documentation-versions/documentations/create', $result->getData());
     }
 
     public function edit(int $projectId, int $versionId, int $id, Request $request): View
@@ -54,7 +60,7 @@ final class DocumentationsController extends Controller
             $this->errors($result);
         }
 
-        return view('admin/projects/documentations/edit', $result->getData());
+        return view('admin/projects/documentation-versions/documentations/edit', $result->getData());
     }
 
     public function store(int $projectId, int $versionId, StoreUpdateRequest $request): RedirectResponse

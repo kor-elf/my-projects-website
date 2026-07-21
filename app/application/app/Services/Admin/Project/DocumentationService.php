@@ -75,7 +75,7 @@ final class DocumentationService extends Service
         ]);
     }
 
-    public function create(int $projectId, int $versionId, User $user): ServiceResultError | ServiceResultArray
+    public function create(int $projectId, int $versionId, User $user, ?int $categoryId = null): ServiceResultError | ServiceResultArray
     {
         $version = $this->documentationVersionRepository->getVersionById($versionId);
         $project = $version?->project;
@@ -87,11 +87,16 @@ final class DocumentationService extends Service
             return $this->errFobidden(__('Access is denied'));
         }
 
+        $documentation = new Documentation();
+        if ($categoryId !== null) {
+            $documentation->category_id = $categoryId;
+        }
+
         $defaultLanguage = $project->languages->where('is_default', 1)->first();
         return $this->result([
             'version' => $version,
             'project' => $project,
-            'documentation' => new Documentation(),
+            'documentation' => $documentation,
             'categories' => $this->documentationCategoryRepository->getForSelect($version, $defaultLanguage),
             'serviceTranslationEnable' => config('translation_service.enable', false),
         ]);
