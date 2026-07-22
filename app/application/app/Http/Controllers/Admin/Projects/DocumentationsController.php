@@ -16,7 +16,9 @@ final class DocumentationsController extends Controller
 {
     public function __construct(
         private readonly DocumentationService $documentationService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(int $projectId, int $versionId, IndexRequest $request): View
     {

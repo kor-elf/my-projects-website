@@ -13,7 +13,9 @@ final class ServiceTranslateController extends Controller
 {
     public function __construct(
         private readonly ServiceTranslateService $serviceTranslateService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function view(int $projectId, Request $request): View
     {

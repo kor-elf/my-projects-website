@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Projects;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Admin\Controller;
 use App\Http\Requests\Admin\Projects\Translations\UpdateRequest;
 use App\Services\Admin\Project\TranslationService;
 use Illuminate\Http\RedirectResponse;
@@ -13,7 +13,9 @@ final class TranslationsController extends Controller
 {
     public function __construct(
         private readonly TranslationService $translationService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function languages(int $projectId, Request $request): View
     {

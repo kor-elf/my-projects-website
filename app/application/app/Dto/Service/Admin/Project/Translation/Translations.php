@@ -44,6 +44,7 @@ final class Translations
             'site.Choose version',
             'site.alert-status-not-supported',
             'site.alert-status-future',
+            'Home',
         ];
 
         foreach (DocumentationVersionStatus::cases() as $status) {

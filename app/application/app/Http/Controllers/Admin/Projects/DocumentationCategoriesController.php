@@ -16,7 +16,9 @@ final class DocumentationCategoriesController extends Controller
 {
     public function __construct(
         private readonly DocumentationCategoryService $documentationCategoryService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(int $projectId, int $versionId, IndexRequest $request): View
     {

@@ -15,7 +15,9 @@ final class LinksController extends Controller
 {
     public function __construct(
         private readonly LinkService $linkService
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(int $projectId, IndexRequest $request): View
     {
