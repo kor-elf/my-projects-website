@@ -9,6 +9,6 @@ abstract class Controller extends BaseController
 {
     public function __construct()
     {
-        Config::set('breadcrumbs.view', 'breadcrumbs::bootstrap4');
+        Config::set('breadcrumbs.view', 'breadcrumbs.admin');
     }
 }
