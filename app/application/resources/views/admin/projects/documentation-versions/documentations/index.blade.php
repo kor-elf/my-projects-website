@@ -2,6 +2,7 @@
 @section('h1')
     {{ __('admin-sections.Project') . ': ' . $project->name . ' (' . $version->title . ')' }}
 @endsection
+@section('breadcrumbs', Breadcrumbs::render('admin.projects.documentation-versions.documentations.index', $project, $version))
 <x-admin.layout>
     @include('admin.projects.documentation-versions.documentations._top')
     <div class="card border-0 shadow mb-4">
