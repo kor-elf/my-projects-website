@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.Projects'))
 @section('h1', __('admin-sections.Projects'))
+@section('breadcrumbs', Breadcrumbs::render('admin.projects.index'))
 <x-admin.layout>
     @include('admin.projects._top')
     <div class="card border-0 shadow mb-4">
