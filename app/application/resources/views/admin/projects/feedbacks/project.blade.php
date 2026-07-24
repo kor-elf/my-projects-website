@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.Project') . ': ' . $project->name . ' - ' . __('admin-sections.Feedback'))
 @section('h1', __('admin-sections.Project') . ': ' . $project->name)
+@section('breadcrumbs', Breadcrumbs::render('admin.projects.feedbacks.index', $project))
 <x-admin.layout>
     <div class="card border-0 shadow mb-4">
         <div class="card-body">
