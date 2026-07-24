@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.Feedback'))
 @section('h1', __('admin-sections.Feedback'))
+@section('breadcrumbs', Breadcrumbs::render('admin.feedbacks.index'))
 <x-admin.layout>
     <div class="card border-0 shadow mb-4">
         <div class="card-body">
