@@ -1,5 +1,10 @@
 @section('meta_title', __('admin-sections.Documentation version'))
 @section('h1', __('admin-sections.Project') . ': ' . $project->name)
+@if(!empty($category))
+    @section('breadcrumbs', Breadcrumbs::render('admin.projects.documentation-versions.show.category', $project, $version, $category, $categoryPath ?? null))
+@else
+    @section('breadcrumbs', Breadcrumbs::render('admin.projects.documentation-versions.show', $project, $version))
+@endif
 @php
     $categoryId = null;
     if (!empty($category) && $category->id) {
