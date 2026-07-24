@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.Project') . ': ' . $project->name)
 @section('h1', __('admin-sections.Project') . ': ' . $project->name)
+@section('breadcrumbs', Breadcrumbs::render('admin.projects.about.languages', $project))
 @php
     $contents = $project->contents;
 @endphp
