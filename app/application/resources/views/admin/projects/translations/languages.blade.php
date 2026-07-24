@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.Translations'))
 @section('h1', __('admin-sections.Project') . ': ' . $project->name)
+@section('breadcrumbs', Breadcrumbs::render('admin.projects.translations.languages', $project))
 <x-admin.layout>
     <div class="row">
         <div class="col-12 mb-4">
