@@ -2,6 +2,11 @@
 @section('h1')
     {{ __('admin-sections.Project') . ': ' . $project->name . ' (' . $version->title . ')' }}
 @endsection
+@if(!empty($categoryPath))
+    @section('breadcrumbs', Breadcrumbs::render('admin.projects.documentation-versions.category-path.categories.edit', $project, $version, $category, $categoryPath))
+@else
+    @section('breadcrumbs', Breadcrumbs::render('admin.projects.documentation-versions.categories.edit', $project, $version, $category))
+@endif
 <x-admin.layout>
     @include('admin.projects.documentation-versions.documentation-categories._top')
     <div class="row">
