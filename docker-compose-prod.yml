@@ -3,8 +3,9 @@ services:
   web:
     build:
       context: app
-      dockerfile: docker/web/Dockerfile
-      target: DEVELOP
+      dockerfile: docker/Dockerfile
+      target: WEB_PRODUCTION
+      #  restart: always
     depends_on:
       - app
     ports:
@@ -21,8 +22,8 @@ services:
   app:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
-      target: PRODUCTION
+      dockerfile: docker/Dockerfile
+      target: APP_PRODUCTION
     #  restart: always
     depends_on:
       - db
@@ -37,8 +38,8 @@ services:
   queue:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
-      target: PRODUCTION
+      dockerfile: docker/Dockerfile
+      target: APP_PRODUCTION
     #  restart: always
     depends_on:
       - app
@@ -52,8 +53,8 @@ services:
   scheduler:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
-      target: PRODUCTION
+      dockerfile: docker/Dockerfile
+      target: APP_PRODUCTION
     #  restart: always
     depends_on:
       - app

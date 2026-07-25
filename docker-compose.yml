@@ -3,8 +3,8 @@ services:
   web:
     build:
       context: app
-      dockerfile: docker/web/Dockerfile
-      target: DEVELOP
+      dockerfile: docker/Dockerfile
+      target: WEB_DEVELOP
     depends_on:
       - app
     ports:
@@ -21,8 +21,8 @@ services:
   app:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
-      target: DEVELOP
+      dockerfile: docker/Dockerfile
+      target: APP_DEVELOP
     depends_on:
       - db
       - app-redis
@@ -36,8 +36,8 @@ services:
   queue:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
-      target: DEVELOP
+      dockerfile: docker/Dockerfile
+      target: APP_DEVELOP
     depends_on:
       - db
       - app
@@ -50,8 +50,8 @@ services:
   scheduler:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
-      target: DEVELOP
+      dockerfile: docker/Dockerfile
+      target: APP_DEVELOP
     depends_on:
       - db
       - app
@@ -146,7 +146,7 @@ services:
   artisan:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
+      dockerfile: docker/Dockerfile
       target: ARTISAN
     user: "${UID}:${GID}"
     volumes:
@@ -155,7 +155,7 @@ services:
   composer:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
+      dockerfile: docker/Dockerfile
       target: COMPOSER
     user: "${UID}:${GID}"
     volumes:
@@ -164,7 +164,7 @@ services:
   npm:
     build:
       context: app
-      dockerfile: docker/php/Dockerfile
+      dockerfile: docker/Dockerfile
       target: NPM
     user: "${UID}:${GID}"
     volumes:
