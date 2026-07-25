@@ -10,7 +10,7 @@ final class IsProject
 {
     public function handle(Request $request, \Closure $next): Response
     {
-        $project = $request->get('project');
+        $project = $request->attributes->get('project');
         if (\is_null($project)) {
             \abort(Response::HTTP_NOT_FOUND);
         }

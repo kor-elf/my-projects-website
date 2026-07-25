@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.User group'))
 @section('h1', __('admin-sections.User group'))
+@section('breadcrumbs', Breadcrumbs::render('admin.roles.create'))
 <x-admin.layout>
     @include('admin.roles._top')
     <div class="row">

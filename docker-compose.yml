@@ -1,28 +1,46 @@
 #version: '3.7'
 services:
+  web:
+    build:
+      context: app
+      dockerfile: docker/Dockerfile
+      target: WEB_DEVELOP
+    depends_on:
+      - app
+    ports:
+      - ${DOCKER_WEB_PORT}:80
+    environment:
+      IS_GZIP: 0
+      FRONTEND_PORT: ${DOCKER_WEB_PORT}
+      BACKEND_HOST: app
+      BACKEND_PORT: 9000
+#      TRUSTED_PROXY_CIDR: 172.16.0.0/12
+    volumes:
+      - ./app/application/public:/usr/share/nginx/html
+      - ./app/application/storage/app/public:/usr/share/nginx/html/storage
   app:
     build:
       context: app
       dockerfile: docker/Dockerfile
-      target: DEVELOP
+      target: APP_DEVELOP
     depends_on:
       - db
       - app-redis
       - captcha-app
-    ports:
-      - ${DOCKER_APP_PORT}:9000
     volumes:
       - ./app/application:/var/www/html
     environment:
       CONTAINER_ROLE: app
+      APP_ENV: local
 
   queue:
     build:
       context: app
       dockerfile: docker/Dockerfile
-      target: DEVELOP
+      target: APP_DEVELOP
     depends_on:
       - db
+      - app
       - app-redis
     environment:
       CONTAINER_ROLE: queue
@@ -33,9 +51,10 @@ services:
     build:
       context: app
       dockerfile: docker/Dockerfile
-      target: DEVELOP
+      target: APP_DEVELOP
     depends_on:
       - db
+      - app
       - app-redis
     environment:
       CONTAINER_ROLE: scheduler
@@ -69,6 +88,7 @@ services:
     image: korelf/service-captcha:0.8.2
     #  restart: always
     depends_on:
+      - captcha-app
       - db
       - captcha-redis
     environment:
@@ -81,6 +101,7 @@ services:
     image: korelf/service-captcha:0.8.2
     #  restart: always
     depends_on:
+      - captcha-app
       - db
       - captcha-redis
     environment:
@@ -95,6 +116,7 @@ services:
     image: korelf/service-captcha:0.8.2
     #  restart: always
     depends_on:
+      - captcha-app
       - db
       - captcha-redis
     environment:

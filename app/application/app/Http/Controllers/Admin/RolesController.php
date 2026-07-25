@@ -14,7 +14,9 @@ final class RolesController extends Controller
 {
     public function __construct(
         private readonly RoleService $roleService
-    ) { }
+    ) {
+        parent::__construct();
+    }
     public function index(IndexRequest $request): View
     {
         $user = $request->user();

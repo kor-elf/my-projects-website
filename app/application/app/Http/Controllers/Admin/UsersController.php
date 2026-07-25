@@ -15,7 +15,9 @@ final class UsersController extends Controller
 {
     public function __construct(
         private readonly UserService $userService
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(IndexRequest $request): View
     {

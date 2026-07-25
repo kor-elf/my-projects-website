@@ -1,5 +1,6 @@
 @section('meta_title', __('admin-sections.Documentation version'))
 @section('h1', __('admin-sections.Project') . ': ' . $project->name)
+@section('breadcrumbs', Breadcrumbs::render('admin.projects.documentation-versions.create', $project))
 <x-admin.layout>
     @include('admin.projects.documentation-versions._top')
     <div class="row">

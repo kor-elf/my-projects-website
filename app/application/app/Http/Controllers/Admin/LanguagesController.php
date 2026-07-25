@@ -11,7 +11,9 @@ final class LanguagesController extends Controller
 {
     public function __construct(
         private readonly LanguageService $languageService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function newLanguage(NewLanguageRequest $request): JsonResponse
     {

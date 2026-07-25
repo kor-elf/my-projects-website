@@ -20,6 +20,7 @@ use App\ServiceResults\ServiceResultArray;
 use App\ServiceResults\ServiceResultError;
 use App\ServiceResults\ServiceResultSuccess;
 use App\ServiceResults\StoreUpdateResult;
+use App\Services\ClearCacheCommandHandler;
 use App\Services\DocumentationCategory\DocumentationCategoryCommandHandler;
 use App\Services\DocumentationCategoryContent\ModelSyncCommand;
 use App\Services\Service;
@@ -34,6 +35,7 @@ final class DocumentationCategoryService extends Service
         private readonly DocumentationCategoryRepository     $documentationCategoryRepository,
         private readonly DocumentationCategoryCommandHandler $categoryCommandHandler,
         private readonly ModelSyncCommand                    $contentSaveCommand,
+        private readonly ClearCacheCommandHandler            $clearCacheCommandHandler,
     ) { }
 
     public function index(int $projectId, int $versionId, DocumentationCategoryBuilderDto $documentationCategoryBuilderDto, QuerySettingsDto $querySettingsDto, User $user): ServiceResultError | ServiceResultArray
@@ -75,7 +77,7 @@ final class DocumentationCategoryService extends Service
         ]);
     }
 
-    public function create(int $projectId, int $versionId, User $user): ServiceResultError | ServiceResultArray
+    public function create(int $projectId, int $versionId, User $user, ?int $parentId = null): ServiceResultError | ServiceResultArray
     {
         $version = $this->documentationVersionRepository->getVersionById($versionId);
         $project = $version?->project;
@@ -88,12 +90,20 @@ final class DocumentationCategoryService extends Service
         }
 
         $defaultLanguage = $project->languages->where('is_default', 1)->first();
+        $category = new DocumentationCategory();
+        $categoryPath = null;
+        if ($parentId !== null) {
+            $category->parent_id = $parentId;
+            $categoryPath = $this->documentationCategoryRepository->getPathFromRoot($parentId, $defaultLanguage);
+        }
+
         return $this->result([
             'version'  => $version,
             'project'  => $project,
-            'category' => new DocumentationCategory(),
+            'category' => $category,
             'categories' => $this->documentationCategoryRepository->getForSelect($version, $defaultLanguage),
             'serviceTranslationEnable' => config('translation_service.enable', false),
+            'categoryPath' => $categoryPath,
         ]);
     }
 
@@ -114,17 +124,20 @@ final class DocumentationCategoryService extends Service
             return $this->errFobidden(__('Access is denied'));
         }
 
+        $defaultLanguage = $project->languages->where('is_default', 1)->first();
         $withCategories = [];
+        $categoryPath = null;
         if ($category->parent_id) {
             $withCategories[] = $category->parent_id;
+            $categoryPath = $this->documentationCategoryRepository->getPathFromRoot($category->parent_id, $defaultLanguage);
         }
-        $defaultLanguage = $project->languages->where('is_default', 1)->first();
         return $this->result([
             'version'  => $version,
             'project'  => $project,
             'category' => $category,
             'categories' => $this->documentationCategoryRepository->getForSelect($version, $defaultLanguage, $category, $withCategories),
             'serviceTranslationEnable' => config('translation_service.enable', false),
+            'categoryPath' => $categoryPath,
         ]);
     }
 
@@ -160,6 +173,8 @@ final class DocumentationCategoryService extends Service
             if (\config('translation_service.enable', false)) {
                 $this->translateContent($category, $data->getContents());
             }
+
+            $this->clearCacheCommandHandler->all();
         } catch (ServiceException $e) {
             return $e->getServiceResultError();
         } catch (\Throwable $e) {
@@ -214,6 +229,8 @@ final class DocumentationCategoryService extends Service
             if (\config('translation_service.enable', false)) {
                 $this->translateContent($category, $data->getContents());
             }
+
+            $this->clearCacheCommandHandler->all();
         } catch (ServiceException $e) {
             return $e->getServiceResultError();
         } catch (ParentException $e) {
@@ -250,6 +267,8 @@ final class DocumentationCategoryService extends Service
             DB::transaction(function () use ($category) {
                 $this->categoryCommandHandler->handleDestroy($category);
             });
+
+            $this->clearCacheCommandHandler->all();
         } catch (\Throwable $e) {
             report($e);
             return $this->errService(__('Server Error'));

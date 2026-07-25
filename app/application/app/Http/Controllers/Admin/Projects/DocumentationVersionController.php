@@ -15,7 +15,9 @@ final class DocumentationVersionController extends Controller
 {
     public function __construct(
         private readonly DocumentationVersionService $documentationVersionService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(int $projectId, IndexRequest $request): View
     {
@@ -35,10 +37,10 @@ final class DocumentationVersionController extends Controller
         return view('admin/projects/documentation-versions/index', $result->getData());
     }
 
-    public function show(int $projectId, int $id, Request $request): View
+    public function show(int $projectId, int $id, Request $request, ?int $category = null): View
     {
         $user = $request->user();
-        $result = $this->documentationVersionService->show($projectId, $id, $user);
+        $result = $this->documentationVersionService->show($projectId, $id, $category, $user);
         if ($result->isError()) {
             $this->errors($result);
         }

@@ -14,7 +14,9 @@ final class ProjectsController extends Controller
 {
     public function __construct(
         private readonly ProjectService $projectService
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(IndexRequest $request): View
     {

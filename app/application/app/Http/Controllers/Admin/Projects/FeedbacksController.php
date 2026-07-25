@@ -12,7 +12,9 @@ final class FeedbacksController extends Controller
 {
     public function __construct(
         private readonly FeedbackService $feedbackService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function index(IndexRequest $request): View
     {

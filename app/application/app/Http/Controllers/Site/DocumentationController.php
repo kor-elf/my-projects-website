@@ -16,8 +16,8 @@ final class DocumentationController extends Controller
 
     public function defaultVersion(Request $request): RedirectResponse | View
     {
-        $project = $request->get('project');
-        $websiteTranslations = $request->get('websiteTranslations');
+        $project = $request->attributes->get('project');
+        $websiteTranslations = $request->attributes->get('websiteTranslations');
 
         $result = $this->documentationService->defaultVersion($project, $request->user());
         if ($result->isError()) {
@@ -40,9 +40,9 @@ final class DocumentationController extends Controller
     public function index(Request $request): View
     {
         $documentation = new Documentation(
-            project:              $request->get('project'),
-            version:              $request->get('version'),
-            websiteTranslations:  $request->get('websiteTranslations'),
+            project:              $request->attributes->get('project'),
+            version:              $request->attributes->get('version'),
+            websiteTranslations:  $request->attributes->get('websiteTranslations'),
             user:                 $request->user(),
         );
         $result = $this->documentationService->index($documentation);
@@ -57,9 +57,9 @@ final class DocumentationController extends Controller
     public function category(string $slug, Request $request): View
     {
         $documentation = new Documentation(
-            project:              $request->get('project'),
-            version:              $request->get('version'),
-            websiteTranslations:  $request->get('websiteTranslations'),
+            project:              $request->attributes->get('project'),
+            version:              $request->attributes->get('version'),
+            websiteTranslations:  $request->attributes->get('websiteTranslations'),
             user:                 $request->user(),
         );
         $result = $this->documentationService->category($slug, $documentation);
@@ -77,9 +77,9 @@ final class DocumentationController extends Controller
     public function view(string $slug, Request $request): View
     {
         $documentation = new Documentation(
-            project:              $request->get('project'),
-            version:              $request->get('version'),
-            websiteTranslations:  $request->get('websiteTranslations'),
+            project:              $request->attributes->get('project'),
+            version:              $request->attributes->get('version'),
+            websiteTranslations:  $request->attributes->get('websiteTranslations'),
             user:                 $request->user(),
         );
         $result = $this->documentationService->view($slug, $documentation);

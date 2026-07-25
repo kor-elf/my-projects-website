@@ -13,7 +13,9 @@ final class AboutController extends Controller
 {
     public function __construct(
         private readonly AboutService $aboutService,
-    ) { }
+    ) {
+        parent::__construct();
+    }
 
     public function languages(int $project, Request $request): View
     {

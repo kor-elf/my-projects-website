@@ -17,4 +17,6 @@ return [
     'Documentation' => 'Документация',
     'Categories' => 'Категории',
     'Setting up automatic translation' => 'Настройка автоматического перевода',
+    'Documentation not found' => 'Документация не найдена',
+    'No categories found' => 'Категории не найдены',
 ];
