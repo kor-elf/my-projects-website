@@ -1,8 +1,8 @@
 #version: '3.7'
 services:
   web:
-    #  image: korelf/my-projects-website-web:0.7.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-web:0.7.0 # MDHub
+    #  image: korelf/my-projects-website-web:0.7.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-web:0.7.1 # MDHub
     #  restart: always
     depends_on:
       - app
@@ -17,8 +17,8 @@ services:
     volumes:
       - ./app/storage/app/public:/usr/share/nginx/html/storage
   app:
-    #  image: korelf/my-projects-website-app:0.7.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.0 # MDHub
+    #  image: korelf/my-projects-website-app:0.7.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.1 # MDHub
     #  restart: always
     depends_on:
       - db
@@ -34,8 +34,8 @@ services:
       # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   queue:
-    #  image: korelf/my-projects-website-app:0.7.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.0 # MDHub
+    #  image: korelf/my-projects-website-app:0.7.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.1 # MDHub
     #  restart: always
     depends_on:
       - app
@@ -51,8 +51,8 @@ services:
       # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   scheduler:
-    #  image: korelf/my-projects-website-app:0.7.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.0 # MDHub
+    #  image: korelf/my-projects-website-app:0.7.1 # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.1 # MDHub
     #  restart: always
     depends_on:
       - app
