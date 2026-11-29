@@ -67,8 +67,8 @@ services:
       - ./redis/data:/data
 
   captcha-web:
-    #  image: korelf/service-captcha-web:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-web:0.9.0 # MDHub
+    #  image: korelf/service-captcha-web:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-web:latest # MDHub
     #  restart: always
     depends_on:
       - captcha-app
@@ -88,8 +88,8 @@ services:
       - ./captcha-app/app/storage/app/public:/usr/share/nginx/html/storage
 
   captcha-app:
-    #    image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    #    image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -104,8 +104,8 @@ services:
       - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
 
   captcha-queue:
-    # image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    # image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -119,8 +119,8 @@ services:
       - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
 
   captcha-reverb:
-    # image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    # image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -136,8 +136,8 @@ services:
       - ${DOCKER_CAPTCHA_WEBSOCKET_PORT}:9000
 
   captcha-scheduler:
-    # image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    # image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db

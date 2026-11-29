@@ -1,8 +1,8 @@
 #version: '3.7'
 services:
   web:
-    #  image: korelf/my-projects-website-web:0.7.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-web:0.7.1 # MDHub
+    #  image: korelf/my-projects-website-web:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-web:latest # MDHub
     #  restart: always
     depends_on:
       - app
@@ -17,8 +17,8 @@ services:
     volumes:
       - ./app/storage/app/public:/usr/share/nginx/html/storage
   app:
-    #  image: korelf/my-projects-website-app:0.7.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.1 # MDHub
+    #  image: korelf/my-projects-website-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -34,8 +34,8 @@ services:
       # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   queue:
-    #  image: korelf/my-projects-website-app:0.7.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.1 # MDHub
+    #  image: korelf/my-projects-website-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:latest # MDHub
     #  restart: always
     depends_on:
       - app
@@ -51,8 +51,8 @@ services:
       # - ./app/translate/authorized_key.json:/var/www/html/storage/translation_service/authorized_key.json
 
   scheduler:
-    #  image: korelf/my-projects-website-app:0.7.1 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:0.7.1 # MDHub
+    #  image: korelf/my-projects-website-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/my-projects-website-app:latest # MDHub
     #  restart: always
     depends_on:
       - app
@@ -74,8 +74,8 @@ services:
       - ./redis/data:/data
 
   captcha-web:
-    #  image: korelf/service-captcha-web:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-web:0.9.0 # MDHub
+    #  image: korelf/service-captcha-web:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-web:latest # MDHub
     #  restart: always
     depends_on:
       - captcha-app
@@ -95,8 +95,8 @@ services:
       - ./captcha-app/app/storage/app/public:/usr/share/nginx/html/storage
 
   captcha-app:
-    #    image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    #    image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -111,8 +111,8 @@ services:
       - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
 
   captcha-queue:
-    # image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    # image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -126,8 +126,8 @@ services:
       - ./captcha-app/app/storage/logs:/var/www/html/storage/logs
 
   captcha-reverb:
-    # image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    # image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
@@ -143,8 +143,8 @@ services:
       - ${DOCKER_CAPTCHA_WEBSOCKET_PORT}:9000
 
   captcha-scheduler:
-    # image: korelf/service-captcha-app:0.9.0 # docker hub
-    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:0.9.0 # MDHub
+    # image: korelf/service-captcha-app:latest # docker hub
+    image: docker.mdhub.kor-elf.net/kor-elf/service-captcha-app:latest # MDHub
     #  restart: always
     depends_on:
       - db
