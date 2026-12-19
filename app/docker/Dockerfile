@@ -1,4 +1,4 @@
-FROM docker.io/php:8.5-fpm-alpine3.23 AS php
+FROM docker.io/php:8.5-fpm-alpine3.25 AS php
 
 RUN apk --no-cache add pcre2 libbz2 libpng libwebp libjpeg-turbo icu-libs freetype oniguruma libzip jq \
     && apk add --no-cache --virtual .phpize-deps icu-dev libpng-dev bzip2-dev libwebp-dev libjpeg-turbo-dev freetype-dev oniguruma-dev libzip-dev pcre2-dev ${PHPIZE_DEPS} \
